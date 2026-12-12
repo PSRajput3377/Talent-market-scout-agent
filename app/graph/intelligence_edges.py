@@ -32,3 +32,18 @@ def route_after_market_analysis(
         return "finalize_intelligence"
 
     return "analyze_skill_evidence"
+
+def route_after_intelligence(
+    state: AgentState,
+) -> Literal[
+    "generate_market_brief",
+    "end",
+]:
+
+    if state.get(
+        "combined_intelligence"
+    ) is None:
+
+        return "end"
+
+    return "generate_market_brief"

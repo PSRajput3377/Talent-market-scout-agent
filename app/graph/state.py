@@ -11,6 +11,9 @@ from app.schemas.skills import SkillsAnalysis
 from app.schemas.combined_intelligence import (
     CombinedIntelligence,
 )
+from app.schemas.talent_market_brief import (
+    TalentMarketBrief,
+)
 
 class AgentState(TypedDict):
 
@@ -53,4 +56,7 @@ class AgentState(TypedDict):
 
     combined_intelligence: NotRequired[
         CombinedIntelligence | None
+    ]
+    talent_market_brief: NotRequired[
+        TalentMarketBrief | None
     ]

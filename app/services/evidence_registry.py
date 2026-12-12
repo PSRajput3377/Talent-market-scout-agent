@@ -1,0 +1,123 @@
+from app.schemas.combined_intelligence import (
+    CombinedIntelligence,
+)
+
+
+def build_evidence_registry(
+    intelligence: CombinedIntelligence,
+) -> dict[str, dict]:
+
+    market = intelligence.market
+
+    demand = market.demand
+
+    salary = market.salary
+
+    skills = intelligence.skills
+
+    evidence = {
+        "demand.matching_jobs": {
+            "value": demand.total_matching_jobs,
+            "sample_size": demand.sample_size,
+            "window_days": demand.search_window_days,
+            "confidence": demand.confidence.level,
+            "description": (
+                "Provider-reported matching "
+                "job advertisements."
+            ),
+        },
+
+        "demand.sample": {
+            "value": demand.sample_size,
+            "confidence": demand.confidence.level,
+            "description": (
+                "Unique collected job postings."
+            ),
+        },
+
+        "demand.employers": {
+            "value": demand.unique_employers,
+            "sample_size": demand.sample_size,
+            "confidence": demand.confidence.level,
+            "description": (
+                "Unique employers identified "
+                "in the collected sample."
+            ),
+        },
+
+        "demand.concentration": {
+            "value": demand.top_employer_share,
+            "unit": "percent",
+            "confidence": demand.confidence.level,
+            "description": (
+                "Share of postings attributed "
+                "to the leading employer."
+            ),
+        },
+
+        "salary.disclosure": {
+            "disclosed_count": salary.disclosed_count,
+            "sample_size": salary.sample_size,
+            "disclosure_rate": salary.disclosure_rate,
+            "confidence": salary.confidence.level,
+            "description": (
+                "Eligible disclosed salary evidence."
+            ),
+        },
+
+        "salary.excluded_predictions": {
+            "value": salary.predicted_count,
+            "description": (
+                "Provider-predicted salaries "
+                "excluded from the benchmark."
+            ),
+        },
+    }
+
+    if salary.median_salary is not None:
+
+        evidence["salary.median"] = {
+            "value": salary.median_salary,
+            "currency": salary.currency,
+            "period": salary.salary_period,
+            "evidence_count": salary.disclosed_count,
+            "confidence": salary.confidence.level,
+        }
+
+    if (
+        salary.percentile_25 is not None
+        and salary.percentile_75 is not None
+    ):
+
+        evidence["salary.quartiles"] = {
+            "percentile_25": salary.percentile_25,
+            "percentile_75": salary.percentile_75,
+            "currency": salary.currency,
+            "period": salary.salary_period,
+            "evidence_count": salary.disclosed_count,
+            "confidence": salary.confidence.level,
+        }
+
+    if skills is not None:
+
+        evidence["skills.coverage"] = {
+            "analyzed_postings": skills.analyzed_postings,
+            "total_postings": skills.total_postings,
+            "coverage": skills.extraction_coverage,
+            "confidence": skills.confidence,
+        }
+
+        for index, skill in enumerate(
+            skills.top_skills,
+            start=1,
+        ):
+
+            evidence[f"skills.{index}"] = {
+                "skill": skill.skill,
+                "posting_count": skill.posting_count,
+                "percentage": skill.percentage,
+                "posting_ids": skill.evidence_posting_ids,
+                "confidence": skills.confidence,
+            }
+
+    return evidence

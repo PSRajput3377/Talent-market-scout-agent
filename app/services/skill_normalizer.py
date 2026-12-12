@@ -102,6 +102,35 @@ SKILL_ALIASES = {
     "data quality": "Data Quality",
 
     "microservices": "Microservices",
+    "rag": "RAG",
+    "retrieval augmented generation": "RAG",
+    "retrieval-augmented generation": "RAG",
+
+    "llm": "Large Language Models",
+    "llms": "Large Language Models",
+    "large language model": "Large Language Models",
+    "large language models": "Large Language Models",
+
+    "genai": "Generative AI",
+    "gen ai": "Generative AI",
+    "generative ai": "Generative AI",
+
+    "ai agent": "AI Agents",
+    "ai agents": "AI Agents",
+
+    "agentic ai": "Agentic AI",
+
+    "mcp": "MCP",
+    "model context protocol": "MCP",
+
+    "automation": "Automation",
+    "system design": "System Design",
+    "data engineering": "Data Engineering",
+    "cloud engineering": "Cloud Engineering",
+    "observability": "Observability",
+
+    "azure": "Microsoft Azure",
+    "microsoft azure": "Microsoft Azure",
 }
 
 

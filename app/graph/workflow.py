@@ -40,6 +40,13 @@ from app.graph.intelligence_edges import (
     route_after_evidence,
     route_after_market_analysis,
 )
+from app.graph.report_nodes import (
+    generate_market_brief,
+)
+
+from app.graph.intelligence_edges import (
+    route_after_intelligence,
+)
 
 def build_graph():
 
@@ -106,6 +113,10 @@ def build_graph():
     builder.add_node(
         "finalize_intelligence",
         finalize_intelligence,
+    )
+    builder.add_node(
+        "generate_market_brief",
+        generate_market_brief,
     )
 
     # Entry
@@ -206,8 +217,19 @@ def build_graph():
         "finalize_intelligence",
     )
 
-    builder.add_edge(
+    builder.add_conditional_edges(
         "finalize_intelligence",
+        route_after_intelligence,
+        {
+            "generate_market_brief":
+                "generate_market_brief",
+
+            "end": END,
+        },
+    )
+
+    builder.add_edge(
+        "generate_market_brief",
         END,
     )
 

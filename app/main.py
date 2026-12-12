@@ -4,7 +4,11 @@ from pprint import pprint
 from langgraph.types import Command
 
 from app.graph.workflow import build_graph
+from pathlib import Path
 
+from app.services.report_exporter import (
+    export_report,
+)
 
 def main():
 
@@ -153,6 +157,74 @@ def main():
 
         for error in result["errors"]:
             print(f"- {error}")
+
+    brief = result.get(
+        "talent_market_brief"
+    )
+
+    if brief is not None:
+
+        print(
+            "\n=== Talent Market Brief ===\n"
+        )
+
+        print("Title:", brief.title)
+
+        print("Report ID:", brief.report_id)
+
+        print("Report status:", brief.status)
+
+        print(
+            "Hiring outlook:",
+            brief.hiring_outlook.classification,
+        )
+
+        print(
+            "Outlook confidence:",
+            brief.hiring_outlook.confidence,
+        )
+
+        if brief.recommendation_analysis:
+
+            print(
+                "\nExecutive summary:\n"
+            )
+
+            print(
+                brief.recommendation_analysis
+                .executive_summary
+            )
+
+        output_dir = (
+            Path("outputs")
+            / brief.report_id
+        )
+
+        try:
+
+            paths = export_report(
+                brief,
+                output_dir=output_dir,
+            )
+
+            print(
+                "\n=== Exported Reports ===\n"
+            )
+
+            for file_type, path in paths.items():
+
+                print(
+                    f"{file_type.upper()}: "
+                    f"{path.resolve()}"
+                )
+
+        except OSError as exc:
+
+            print(
+                "\nReport generation succeeded, "
+                "but file export failed:",
+                type(exc).__name__,
+            )
 
     print(
         "\nFinal status:",
