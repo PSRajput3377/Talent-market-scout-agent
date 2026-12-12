@@ -16,6 +16,7 @@ class AgentState(TypedDict):
     needs_clarification: NotRequired[bool]
     clarification_questions: NotRequired[list[str]]
     clarification_answers: NotRequired[list[str]]
+    pending_fields: NotRequired[list[str]]
 
     # Execution tracking
     clarification_count: NotRequired[int]
