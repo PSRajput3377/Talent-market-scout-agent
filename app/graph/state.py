@@ -1,11 +1,15 @@
 from typing import TypedDict, NotRequired
 
+from app.schemas.search_plan import SearchPlan
+from app.schemas.search_result import SearchResult
+
 
 class AgentState(TypedDict):
-    # Original hiring request
+
+    # Original request
     user_request: str
 
-    # Parsed hiring requirements
+    # Validated hiring requirements
     role: NotRequired[str | None]
     location: NotRequired[str | None]
     seniority: NotRequired[str | None]
@@ -17,8 +21,17 @@ class AgentState(TypedDict):
     clarification_questions: NotRequired[list[str]]
     clarification_answers: NotRequired[list[str]]
     pending_fields: NotRequired[list[str]]
+    clarification_count: NotRequired[int]
+
+    # Market research
+    search_plan: NotRequired[SearchPlan]
+    search_result: NotRequired[SearchResult]
+    search_history: NotRequired[list[dict]]
+
+    broadening_count: NotRequired[int]
+    evidence_sufficient: NotRequired[bool]
 
     # Execution tracking
-    clarification_count: NotRequired[int]
     status: NotRequired[str]
     errors: NotRequired[list[str]]
+    run_notes: NotRequired[list[str]]

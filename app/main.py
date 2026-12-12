@@ -1,5 +1,5 @@
-from pprint import pprint
 from uuid import uuid4
+from pprint import pprint
 
 from langgraph.types import Command
 
@@ -7,9 +7,9 @@ from app.graph.workflow import build_graph
 
 
 def main():
+
     graph = build_graph()
 
-    # Unique identifier for this execution
     config = {
         "configurable": {
             "thread_id": str(uuid4())
@@ -18,7 +18,11 @@ def main():
 
     print("\n=== Talent Market Scout ===\n")
 
-    user_request = input("Enter hiring request: ")
+    user_request = input(
+        "Enter hiring request: "
+    )
+
+    print("\nUnderstanding hiring request...")
 
     result = graph.invoke(
         {
@@ -27,7 +31,6 @@ def main():
         config=config,
     )
 
-    # Handle human-in-the-loop interruptions
     while result.get("__interrupt__"):
 
         interruption = result["__interrupt__"][0]
@@ -53,23 +56,82 @@ def main():
             config=config,
         )
 
-    # Display final result
-    print("\n=== Final Agent State ===")
+    print("\n=== Hiring Requirements ===\n")
 
-    pprint(result)
+    for field in [
+        "role",
+        "location",
+        "seniority",
+        "work_mode",
+        "clarification_count",
+        "status",
+    ]:
+        print(
+            f"{field}: {result.get(field)}"
+        )
 
-    if result.get("status") == "ready_for_search":
-        print("\nHiring request is ready for market research.")
+    plan = result.get("search_plan")
 
-    elif result.get("status") == "clarification_failed":
-        print("\nUnable to resolve the hiring request.")
-    
-    elif result.get("status") == "validation_failed":
-     print(
-        "\nRequest validation could not be completed."
-        "\nCheck the LLM configuration, API quota "
-        "or network connection."
-     )
+    if plan:
+
+        print("\n=== Search Plan ===\n")
+
+        print(
+            plan.model_dump_json(indent=2)
+        )
+
+    search_result = result.get("search_result")
+
+    if search_result:
+
+        print("\n=== Market Evidence ===\n")
+
+        print(
+            search_result.model_dump_json(
+                indent=2,
+                exclude={"jobs"},
+            )
+        )
+
+        print("\n=== Sample Jobs ===\n")
+
+        for job in search_result.jobs[:5]:
+
+            print(
+                f"{job.title} | "
+                f"{job.company} | "
+                f"{job.location}"
+            )
+
+    print("\n=== Search History ===\n")
+
+    pprint(
+        result.get("search_history", [])
+    )
+
+    print(
+        "\nEvidence sufficient:",
+        result.get("evidence_sufficient"),
+    )
+
+    if result.get("run_notes"):
+
+        print("\n=== Run Notes ===")
+
+        for note in result["run_notes"]:
+            print(f"- {note}")
+
+    if result.get("errors"):
+
+        print("\n=== Errors ===")
+
+        for error in result["errors"]:
+            print(f"- {error}")
+
+    print(
+        "\nFinal status:",
+        result.get("status"),
+    )
 
 
 if __name__ == "__main__":
