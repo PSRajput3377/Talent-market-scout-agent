@@ -102,9 +102,35 @@ def main():
                 f"{job.company} | "
                 f"{job.location}"
             )
+    combined = result.get(
+    "combined_intelligence"
+)
 
+    if combined is not None:
+
+        print(
+            "\n=== Combined Market Intelligence ===\n"
+        )
+
+        print(
+            combined.model_dump_json(
+                indent=2
+            )
+        )
+
+        print(
+            "\nIntelligence completion:",
+            combined.status,
+        )
+
+    else:
+
+        print(
+            "\nMarket intelligence is unavailable."
+        )
     print("\n=== Search History ===\n")
 
+   
     pprint(
         result.get("search_history", [])
     )

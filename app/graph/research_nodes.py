@@ -174,9 +174,16 @@ def finalize_evidence(state: AgentState) -> dict:
 
     notes = list(state.get("run_notes", []))
 
-    if result is None:
+    if result is None or result.status == "failed":
+
+        notes.append(
+            "No usable job search evidence "
+            "could be retrieved."
+        )
+
         return {
             "status": "research_failed",
+            "evidence_sufficient": False,
             "run_notes": notes,
         }
 

@@ -73,6 +73,35 @@ SKILL_ALIASES = {
     "etl": "ETL",
     "communication": "Communication",
     "problem solving": "Problem Solving",
+    "analytics": "Analytics",
+    "data analytics": "Data Analytics",
+    "data science": "Data Science",
+
+    "ai": "Artificial Intelligence",
+    "artificial intelligence": "Artificial Intelligence",
+
+    "backend": "Backend Development",
+    "back-end": "Backend Development",
+    "backend development": "Backend Development",
+
+    "frontend": "Frontend Development",
+    "front-end": "Frontend Development",
+    "frontend development": "Frontend Development",
+
+    "full stack": "Full-stack Development",
+    "full-stack": "Full-stack Development",
+    "fullstack": "Full-stack Development",
+    "full-stack development": "Full-stack Development",
+
+    "devops": "DevOps",
+    "linux": "Linux",
+    "reporting": "Reporting",
+
+    "business intelligence": "Business Intelligence",
+    "business analysis": "Business Analysis",
+    "data quality": "Data Quality",
+
+    "microservices": "Microservices",
 }
 
 

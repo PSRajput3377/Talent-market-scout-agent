@@ -30,7 +30,16 @@ from app.graph.research_edges import (
     route_after_search,
     route_after_evaluation,
 )
+from app.graph.intelligence_nodes import (
+    analyze_market_evidence,
+    analyze_skill_evidence,
+    finalize_intelligence,
+)
 
+from app.graph.intelligence_edges import (
+    route_after_evidence,
+    route_after_market_analysis,
+)
 
 def build_graph():
 
@@ -81,6 +90,22 @@ def build_graph():
     builder.add_node(
         "finalize_evidence",
         finalize_evidence,
+    )
+    # Intelligence nodes
+
+    builder.add_node(
+        "analyze_market_evidence",
+        analyze_market_evidence,
+    )
+
+    builder.add_node(
+        "analyze_skill_evidence",
+        analyze_skill_evidence,
+    )
+
+    builder.add_node(
+        "finalize_intelligence",
+        finalize_intelligence,
     )
 
     # Entry
@@ -153,8 +178,36 @@ def build_graph():
         "execute_search",
     )
 
-    builder.add_edge(
+    # Evidence to intelligence routing
+
+    builder.add_conditional_edges(
         "finalize_evidence",
+        route_after_evidence,
+        {
+            "analyze_market_evidence":
+                "analyze_market_evidence",
+            "end": END,
+        },
+    )
+
+    builder.add_conditional_edges(
+        "analyze_market_evidence",
+        route_after_market_analysis,
+        {
+            "analyze_skill_evidence":
+                "analyze_skill_evidence",
+            "finalize_intelligence":
+                "finalize_intelligence",
+        },
+    )
+
+    builder.add_edge(
+        "analyze_skill_evidence",
+        "finalize_intelligence",
+    )
+
+    builder.add_edge(
+        "finalize_intelligence",
         END,
     )
 

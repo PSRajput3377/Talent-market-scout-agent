@@ -2,7 +2,15 @@ from typing import TypedDict, NotRequired
 
 from app.schemas.search_plan import SearchPlan
 from app.schemas.search_result import SearchResult
+from app.schemas.market_intelligence import (
+    MarketIntelligence,
+)
 
+from app.schemas.skills import SkillsAnalysis
+
+from app.schemas.combined_intelligence import (
+    CombinedIntelligence,
+)
 
 class AgentState(TypedDict):
 
@@ -35,3 +43,14 @@ class AgentState(TypedDict):
     status: NotRequired[str]
     errors: NotRequired[list[str]]
     run_notes: NotRequired[list[str]]
+    market_intelligence: NotRequired[
+        MarketIntelligence | None
+    ]
+
+    skills_analysis: NotRequired[
+        SkillsAnalysis | None
+    ]
+
+    combined_intelligence: NotRequired[
+        CombinedIntelligence | None
+    ]
