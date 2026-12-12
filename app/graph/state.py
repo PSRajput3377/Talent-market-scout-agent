@@ -6,11 +6,11 @@ class AgentState(TypedDict):
     user_request: str
 
     # Parsed hiring requirements
-    role: NotRequired[str]
-    location: NotRequired[str]
-    seniority: NotRequired[str]
-    work_mode: NotRequired[str]
-    currency: NotRequired[str]
+    role: NotRequired[str | None]
+    location: NotRequired[str | None]
+    seniority: NotRequired[str | None]
+    work_mode: NotRequired[str | None]
+    currency: NotRequired[str | None]
 
     # Human-in-the-loop
     needs_clarification: NotRequired[bool]
@@ -21,3 +21,4 @@ class AgentState(TypedDict):
     # Execution tracking
     clarification_count: NotRequired[int]
     status: NotRequired[str]
+    errors: NotRequired[list[str]]

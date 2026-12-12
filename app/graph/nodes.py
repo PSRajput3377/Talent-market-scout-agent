@@ -1,70 +1,62 @@
 from langgraph.types import interrupt
 
 from app.graph.state import AgentState
+from app.services.request_parser import (
+    parse_hiring_request,
+)
 
-
-AMBIGUOUS_ROLES = {
-    "engineer",
-    "developer",
-    "manager",
-    "analyst",
-}
 
 MAX_CLARIFICATIONS = 3
 
 
-def get_clarification_requirements(
-    role: str,
-    location: str,
-) -> tuple[list[str], list[str]]:
-    """Identify missing or ambiguous fields."""
-
-    questions = []
-    pending_fields = []
-
-    if not role or role.lower() in AMBIGUOUS_ROLES:
-        questions.append(
-            "Could you specify the exact job role?"
-        )
-        pending_fields.append("role")
-
-    if not location:
-        questions.append(
-            "Which location should we search in?"
-        )
-        pending_fields.append("location")
-
-    return questions, pending_fields
-
-
 def validate_request(state: AgentState) -> dict:
-    """Parse and validate the initial hiring request."""
+    """Understand the request using structured LLM output."""
 
-    request = state["user_request"]
+    history = state.get("clarification_answers", [])
 
-    parts = request.split(",", maxsplit=1)
+    try:
+        parsed = parse_hiring_request(
+            user_request=state["user_request"],
+            clarification_history=history,
+        )
 
-    role = parts[0].strip()
-    location = parts[1].strip() if len(parts) > 1 else ""
+    except Exception as exc:
+        return {
+            "status": "validation_failed",
+            "needs_clarification": True,
+            "errors": [
+                *state.get("errors", []),
+                f"Request validation failed: "
+                f"{type(exc).__name__}",
+            ],
+        }
 
-    questions, pending_fields = (
-        get_clarification_requirements(role, location)
-    )
+    questions = parsed.clarification_questions
 
     return {
-        "role": role,
-        "location": location,
-        "needs_clarification": bool(questions),
+        "role": parsed.role,
+        "location": parsed.location,
+        "seniority": parsed.seniority,
+        "work_mode": parsed.work_mode,
+        "currency": parsed.currency,
+        "needs_clarification": (
+            parsed.needs_clarification
+        ),
         "clarification_questions": questions,
-        "pending_fields": pending_fields,
-        "clarification_count": 0,
-        "clarification_answers": [],
+        "pending_fields": [
+            f"question_{i}"
+            for i in range(len(questions))
+        ],
+        "clarification_count": state.get(
+            "clarification_count", 0
+        ),
+        "clarification_answers": history,
         "status": "validated",
     }
 
 
 def clarify_request(state: AgentState) -> dict:
-    """Pause execution and collect human answers."""
+    """Collect human clarification without calling the LLM."""
 
     answers = interrupt({
         "message": "Additional information required",
@@ -75,40 +67,26 @@ def clarify_request(state: AgentState) -> dict:
     if not isinstance(answers, dict):
         answers = {}
 
-    role = state.get("role", "")
-    location = state.get("location", "")
-
-    answer_history = list(
+    history = list(
         state.get("clarification_answers", [])
     )
 
-    for field in state["pending_fields"]:
-        value = answers.get(field, "")
+    for field, question in zip(
+        state["pending_fields"],
+        state["clarification_questions"],
+    ):
+        answer = answers.get(field, "")
 
-        if not isinstance(value, str):
-            value = ""
+        if not isinstance(answer, str):
+            answer = ""
 
-        value = value.strip()
-
-        answer_history.append(f"{field}: {value}")
-
-        if value:
-            if field == "role":
-                role = value
-            elif field == "location":
-                location = value
-
-    questions, pending_fields = (
-        get_clarification_requirements(role, location)
-    )
+        history.append(
+            f"Question: {question}\n"
+            f"Answer: {answer.strip()}"
+        )
 
     return {
-        "role": role,
-        "location": location,
-        "clarification_answers": answer_history,
-        "clarification_questions": questions,
-        "pending_fields": pending_fields,
-        "needs_clarification": bool(questions),
+        "clarification_answers": history,
         "clarification_count": (
             state.get("clarification_count", 0) + 1
         ),
@@ -117,7 +95,7 @@ def clarify_request(state: AgentState) -> dict:
 
 
 def finalize_request(state: AgentState) -> dict:
-    """Finalize a sufficiently clear hiring request."""
+    """Mark the validated request as ready."""
 
     return {
         "status": "ready_for_search",
@@ -125,7 +103,12 @@ def finalize_request(state: AgentState) -> dict:
 
 
 def handle_unresolved_request(state: AgentState) -> dict:
-    """Stop safely when clarification attempts are exhausted."""
+    """Stop safely when validation cannot continue."""
+
+    if state.get("status") == "validation_failed":
+        return {
+            "status": "validation_failed",
+        }
 
     return {
         "status": "clarification_failed",

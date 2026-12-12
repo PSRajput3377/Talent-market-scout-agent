@@ -63,6 +63,13 @@ def main():
 
     elif result.get("status") == "clarification_failed":
         print("\nUnable to resolve the hiring request.")
+    
+    elif result.get("status") == "validation_failed":
+     print(
+        "\nRequest validation could not be completed."
+        "\nCheck the LLM configuration, API quota "
+        "or network connection."
+     )
 
 
 if __name__ == "__main__":
