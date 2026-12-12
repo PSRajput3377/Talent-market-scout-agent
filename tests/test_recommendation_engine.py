@@ -1,3 +1,4 @@
+
 import pytest
 
 from app.schemas.recommendations import (
@@ -70,6 +71,17 @@ def test_valid_evidence_reference():
 
     assert len(result.recommendations) == 1
 
+    assert result.rejected_count == 0
+
+    assert result.generation_method == "ai"
+
+    assert (
+        result.recommendations[0]
+        .evidence[0]
+        .evidence_id
+        == "salary.disclosure"
+    )
+
 
 def test_unknown_evidence_rejected():
 
@@ -96,7 +108,28 @@ def test_unknown_evidence_rejected():
 
     assert len(result.recommendations) == 1
 
-    assert len(result.caveats) == 1
+    assert result.rejected_count == 1
+
+    assert result.generation_method == "ai"
+
+    assert (
+        result.recommendations[0]
+        .evidence[0]
+        .evidence_id
+        == "salary.disclosure"
+    )
+
+    assert any(
+        "recommendations were excluded"
+        in caveat.casefold()
+        for caveat in result.caveats
+    )
+
+    assert all(
+        reference.evidence_id in registry
+        for recommendation in result.recommendations
+        for reference in recommendation.evidence
+    )
 
 
 def test_all_invalid_evidence():

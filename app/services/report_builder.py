@@ -35,6 +35,7 @@ def build_talent_market_brief(
     result = state.get("search_result")
 
     if intelligence is None or result is None:
+
         raise ValueError(
             "Market intelligence is unavailable."
         )
@@ -89,6 +90,7 @@ def build_talent_market_brief(
         attempt.get("api_requests") is None
         for attempt in history
     ):
+
         notes.append(
             "API request counts are unavailable "
             "for some failed attempts. The reported "
@@ -109,11 +111,32 @@ def build_talent_market_brief(
             recommendations.caveats
         )
 
-        if any(
-            "recommendations were excluded"
-            in caveat.casefold()
-            for caveat in recommendations.caveats
+        if recommendations.rejected_count > 0:
+
+            notes.append(
+                f"{recommendations.rejected_count} "
+                "AI-generated recommendations "
+                "failed grounding validation."
+            )
+
+            if status == "complete":
+                status = "partial"
+
+        if (
+            recommendations.generation_method
+            == "deterministic_fallback"
         ):
+
+            notes.append(
+                "Deterministic recommendation "
+                "fallback was activated."
+            )
+
+            if recommendations.fallback_reason:
+
+                errors.append(
+                    recommendations.fallback_reason
+                )
 
             if status == "complete":
                 status = "partial"
@@ -126,7 +149,7 @@ def build_talent_market_brief(
         )
 
         limitations.append(
-            "AI-generated recommendations "
+            "AI-generated and fallback recommendations "
             "could not be completed."
         )
 
