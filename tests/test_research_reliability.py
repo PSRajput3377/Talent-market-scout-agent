@@ -1,5 +1,6 @@
-
 from unittest.mock import patch
+
+import pytest
 
 from app.graph.research_nodes import (
     select_best_result,
@@ -8,8 +9,32 @@ from app.graph.research_nodes import (
 )
 
 from app.schemas.search_result import SearchResult
+
 from app.schemas.search_plan import SearchPlan
+
 from app.schemas.job_posting import JobPosting
+
+from app.services.tool_calling import (
+    ToolCallDecision,
+)
+
+
+@pytest.fixture(autouse=True)
+def mock_model_tool_call():
+
+    def prepare(plan):
+
+        return ToolCallDecision(
+            arguments=plan.tool_arguments(),
+            method="model_bound",
+        )
+
+    with patch(
+        "app.graph.research_nodes.prepare_tool_call",
+        side_effect=prepare,
+    ) as mocked:
+
+        yield mocked
 
 
 def make_result(
@@ -70,6 +95,7 @@ def test_first_result_is_retained():
 def test_larger_sample_is_preferred():
 
     previous = make_result(10)
+
     current = make_result(30)
 
     assert select_best_result(
@@ -81,6 +107,7 @@ def test_larger_sample_is_preferred():
 def test_smaller_sample_does_not_replace_previous():
 
     previous = make_result(30)
+
     current = make_result(10)
 
     assert select_best_result(
@@ -185,6 +212,8 @@ def test_unexpected_search_failure_is_recorded():
         "app.graph.research_nodes.search_jobs"
     ) as mock_search_tool:
 
+        mock_search_tool.name = "search_jobs"
+
         mock_search_tool.invoke.side_effect = (
             RuntimeError("Simulated failure")
         )
@@ -202,8 +231,12 @@ def test_unexpected_search_failure_is_recorded():
     attempt = update["search_history"][0]
 
     assert attempt["status"] == "failed"
+
     assert attempt["api_requests"] is None
+
     assert attempt["total_matching_jobs"] is None
+
+    assert attempt["tool_call_method"] == "model_bound"
 
     assert "RuntimeError" in update["errors"][0]
 
@@ -222,6 +255,8 @@ def test_failed_search_preserves_existing_state():
     with patch(
         "app.graph.research_nodes.search_jobs"
     ) as mock_search_tool:
+
+        mock_search_tool.name = "search_jobs"
 
         mock_search_tool.invoke.side_effect = (
             RuntimeError("Simulated failure")
@@ -243,6 +278,7 @@ def test_failed_search_preserves_existing_state():
     final = finalize_evidence(merged_state)
 
     assert final["status"] == "evidence_ready"
+
     assert final["evidence_sufficient"] is False
 
     assert any(
@@ -265,6 +301,7 @@ def test_failed_api_is_not_zero_market_demand():
     final = finalize_evidence(state)
 
     assert final["status"] == "research_failed"
+
     assert final["evidence_sufficient"] is False
 
 
@@ -279,6 +316,7 @@ def test_successful_empty_search_is_insufficient():
     final = finalize_evidence(state)
 
     assert final["status"] == "insufficient_evidence"
+
     assert final["evidence_sufficient"] is False
 
 
@@ -300,4 +338,104 @@ def test_partial_empty_search_has_explicit_warning():
     assert any(
         "incomplete API response" in note
         for note in final["run_notes"]
+    )
+
+
+def test_successful_model_tool_call_is_recorded():
+
+    plan = make_plan()
+
+    state = {
+        "user_request": "Data Analyst, Bangalore",
+        "search_plan": plan,
+        "search_history": [],
+    }
+
+    with patch(
+        "app.graph.research_nodes.search_jobs"
+    ) as mocked:
+
+        mocked.name = "search_jobs"
+
+        mocked.invoke.return_value = (
+            make_result(30).model_dump(
+                mode="json"
+            )
+        )
+
+        update = execute_search(state)
+
+        mocked.invoke.assert_called_once_with(
+            plan.tool_arguments()
+        )
+
+    attempt = update["search_history"][0]
+
+    assert update["status"] == "search_executed"
+
+    assert attempt["tool_name"] == "search_jobs"
+
+    assert attempt["tool_call_method"] == "model_bound"
+
+    assert attempt["tool_arguments"] == (
+        plan.tool_arguments()
+    )
+
+    assert attempt["tool_fallback_reason"] is None
+
+
+def test_tool_fallback_is_recorded(
+    mock_model_tool_call,
+):
+
+    plan = make_plan()
+
+    mock_model_tool_call.side_effect = None
+
+    mock_model_tool_call.return_value = (
+        ToolCallDecision(
+            arguments=plan.tool_arguments(),
+            method="deterministic_fallback",
+            fallback_reason="Simulated model failure.",
+        )
+    )
+
+    state = {
+        "user_request": "Data Analyst, Bangalore",
+        "search_plan": plan,
+        "search_history": [],
+    }
+
+    with patch(
+        "app.graph.research_nodes.search_jobs"
+    ) as mocked:
+
+        mocked.name = "search_jobs"
+
+        mocked.invoke.return_value = (
+            make_result(30).model_dump(
+                mode="json"
+            )
+        )
+
+        update = execute_search(state)
+
+        mocked.invoke.assert_called_once_with(
+            plan.tool_arguments()
+        )
+
+    attempt = update["search_history"][0]
+
+    assert update["status"] == "search_executed"
+
+    assert attempt["tool_call_method"] == (
+        "deterministic_fallback"
+    )
+
+    assert attempt["tool_fallback_reason"] == (
+        "Simulated model failure."
+    )
+
+    assert "Simulated model failure." in (
+        update["errors"]
     )
