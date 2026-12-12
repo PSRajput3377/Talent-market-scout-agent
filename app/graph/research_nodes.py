@@ -1,5 +1,5 @@
-from app.graph.state import AgentState
 
+from app.graph.state import AgentState
 from app.schemas.search_result import SearchResult
 
 from app.services.search_planner import (
@@ -61,10 +61,61 @@ def plan_search(state: AgentState) -> dict:
     }
 
 
+def select_best_result(
+    previous: SearchResult | None,
+    current: SearchResult,
+) -> SearchResult:
+    """Retain the strongest available search evidence."""
+
+    if previous is None:
+        return current
+
+    if current.status == "failed":
+        return previous
+
+    if previous.status == "failed":
+        return current
+
+    previous_count = previous.unique_jobs_retrieved
+    current_count = current.unique_jobs_retrieved
+
+    if current_count > previous_count:
+        return current
+
+    if previous_count > current_count:
+        return previous
+
+    # For equal sample sizes, prefer a complete
+    # API response over a partial response.
+    if (
+        previous.status == "success"
+        and current.status == "partial"
+    ):
+        return previous
+
+    if (
+        current.status == "success"
+        and previous.status == "partial"
+    ):
+        return current
+
+    # Preserve the original evidence when quality
+    # and sample size are equivalent.
+    return previous
+
+
 def execute_search(state: AgentState) -> dict:
     """Execute the LangChain job search tool."""
 
     plan = state["search_plan"]
+
+    history = list(
+        state.get("search_history", [])
+    )
+
+    errors = list(
+        state.get("errors", [])
+    )
 
     try:
         raw_result = search_jobs.invoke(
@@ -76,18 +127,36 @@ def execute_search(state: AgentState) -> dict:
         )
 
     except Exception as exc:
+
+        error_message = (
+            f"Job search failed: "
+            f"{type(exc).__name__}"
+        )
+
+        errors.append(error_message)
+
+        history.append({
+            "query": plan.query,
+            "location": plan.location,
+            "country": plan.country,
+            "currency": plan.currency,
+            "max_days_old": plan.max_days_old,
+            "status": "failed",
+            "total_matching_jobs": None,
+            "raw_jobs_retrieved": 0,
+            "unique_jobs_retrieved": 0,
+            "duplicates_removed": 0,
+            "invalid_records_skipped": 0,
+            "pages_fetched": 0,
+            "api_requests": None,
+            "errors": [error_message],
+        })
+
         return {
             "status": "search_failed",
-            "errors": [
-                *state.get("errors", []),
-                f"Job search failed: "
-                f"{type(exc).__name__}",
-            ],
+            "search_history": history,
+            "errors": errors,
         }
-
-    history = list(
-        state.get("search_history", [])
-    )
 
     history.append(
         result.model_dump(
@@ -98,24 +167,16 @@ def execute_search(state: AgentState) -> dict:
 
     previous = state.get("search_result")
 
-    # Retain the best available evidence.
-    if (
-        previous is not None
-        and (
-            result.status == "failed"
-            or previous.unique_jobs_retrieved
-            > result.unique_jobs_retrieved
-        )
-    ):
-        best_result = previous
-    else:
-        best_result = result
+    best_result = select_best_result(
+        previous=previous,
+        current=result,
+    )
 
     return {
         "search_result": best_result,
         "search_history": history,
         "errors": [
-            *state.get("errors", []),
+            *errors,
             *result.errors,
         ],
         "status": (
@@ -130,11 +191,11 @@ def evaluate_evidence(state: AgentState) -> dict:
     """Determine whether the sample is sufficient."""
 
     result = state["search_result"]
-
     plan = state["search_plan"]
 
     sufficient = (
-        result.unique_jobs_retrieved
+        result.status != "failed"
+        and result.unique_jobs_retrieved
         >= plan.target_sample_size
     )
 
@@ -205,12 +266,33 @@ def finalize_evidence(state: AgentState) -> dict:
             "partial API evidence."
         )
 
-    if state.get("status") == "search_failed":
+    if any(
+        attempt.get("status") == "failed"
+        for attempt in state.get("search_history", [])
+    ):
         notes.append(
-            "A search attempt failed. Previously "
-            "collected evidence was retained "
-            "where available."
+            "At least one search attempt failed. "
+            "Previously collected evidence was "
+            "retained where available."
         )
+
+    if result.unique_jobs_retrieved == 0:
+
+        if result.status == "partial":
+            notes.append(
+                "No postings were collected from "
+                "the incomplete API response. "
+                "This does not establish an absence "
+                "of employer demand."
+            )
+
+        else:
+            notes.append(
+                "The completed search returned "
+                "no collected postings. This does "
+                "not establish that the wider "
+                "market has no employer demand."
+            )
 
     return {
         "evidence_sufficient": sufficient,
@@ -219,5 +301,5 @@ def finalize_evidence(state: AgentState) -> dict:
             if result.unique_jobs_retrieved > 0
             else "insufficient_evidence"
         ),
-        "run_notes": notes,
+        "run_notes": list(dict.fromkeys(notes)),
     }

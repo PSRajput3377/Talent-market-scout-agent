@@ -1,3 +1,4 @@
+
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -34,7 +35,6 @@ def build_talent_market_brief(
     result = state.get("search_result")
 
     if intelligence is None or result is None:
-
         raise ValueError(
             "Market intelligence is unavailable."
         )
@@ -59,9 +59,41 @@ def build_talent_market_brief(
         intelligence.limitations
     )
 
+    history = state.get(
+        "search_history", []
+    )
+
     recommendations = None
 
     status = intelligence.status
+
+    incomplete_search = any(
+        attempt.get("status") in {
+            "failed",
+            "partial",
+        }
+        for attempt in history
+    )
+
+    if incomplete_search:
+
+        limitations.append(
+            "One or more research attempts "
+            "failed or returned partial results."
+        )
+
+        if status == "complete":
+            status = "partial"
+
+    if any(
+        attempt.get("api_requests") is None
+        for attempt in history
+    ):
+        notes.append(
+            "API request counts are unavailable "
+            "for some failed attempts. The reported "
+            "request count includes known requests only."
+        )
 
     try:
 
@@ -76,6 +108,15 @@ def build_talent_market_brief(
         limitations.extend(
             recommendations.caveats
         )
+
+        if any(
+            "recommendations were excluded"
+            in caveat.casefold()
+            for caveat in recommendations.caveats
+        ):
+
+            if status == "complete":
+                status = "partial"
 
     except Exception as exc:
 
@@ -111,8 +152,13 @@ def build_talent_market_brief(
         ),
     )
 
-    history = state.get(
-        "search_history", []
+    known_api_requests = (
+        sum(
+            attempt.get("api_requests") or 0
+            for attempt in history
+        )
+        if history
+        else result.api_requests
     )
 
     research = ResearchMetadata(
@@ -127,10 +173,7 @@ def build_talent_market_brief(
         unique_jobs_retrieved=result.unique_jobs_retrieved,
         duplicates_removed=result.duplicates_removed,
         invalid_records_skipped=result.invalid_records_skipped,
-        api_requests=sum(
-            attempt.get("api_requests", 0)
-            for attempt in history
-        ) if history else result.api_requests,
+        api_requests=known_api_requests,
         broadening_count=state.get(
             "broadening_count", 0
         ),
@@ -173,6 +216,10 @@ def build_talent_market_brief(
         limitations=list(
             dict.fromkeys(limitations)
         ),
-        run_notes=notes,
-        errors=errors,
+        run_notes=list(
+            dict.fromkeys(notes)
+        ),
+        errors=list(
+            dict.fromkeys(errors)
+        ),
     )
