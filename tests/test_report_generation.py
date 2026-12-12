@@ -29,9 +29,27 @@ def make_intelligence(sample_size=59):
         market=SimpleNamespace(
             demand=SimpleNamespace(
                 sample_size=sample_size,
-                unique_employers=20,
+
+                unique_employers=min(
+                    20,
+                    sample_size,
+                ),
+
                 total_matching_jobs=216,
+
+                known_employer_postings=sample_size,
+
+                search_window_days=30,
+
+                confidence=SimpleNamespace(
+                    level=(
+                        "High"
+                        if sample_size >= 50
+                        else "Low"
+                    )
+                ),
             ),
+
             salary=SimpleNamespace(
                 confidence=SimpleNamespace(
                     level="Low"
@@ -48,7 +66,9 @@ def test_outlook_is_directional():
     )
 
     assert result.classification == "Competitive"
+
     assert result.confidence == "Low"
+
     assert result.assessment_type == "directional"
 
 
@@ -68,6 +88,7 @@ def test_sparse_evidence_outlook():
     )
 
     assert "insufficient" in result.rationale.lower()
+
     assert result.confidence == "Low"
 
 
@@ -112,20 +133,27 @@ def test_evidence_observation_replaced():
             "Salary evidence is limited "
             "in the collected sample."
         ),
+
         recommendations=[
             Recommendation(
                 category="Compensation",
+
                 priority="High",
+
                 action=(
                     "Collect additional salary data."
                 ),
+
                 rationale=(
                     "Salary evidence is limited."
                 ),
+
                 confidence="High",
+
                 evidence=[
                     EvidenceReference(
                         evidence_id="salary.disclosure",
+
                         observation=(
                             "Fifty salaries disclosed."
                         ),
