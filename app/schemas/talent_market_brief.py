@@ -1,4 +1,5 @@
 from typing import Literal
+from app.schemas.brief_enrichment import BriefEnrichment
 
 from pydantic import BaseModel, Field
 
@@ -84,11 +85,14 @@ class PostingReference(BaseModel):
     location: str | None = None
 
     source_url: str | None = None
+    created_at: str | None = None
 
 
 class TalentMarketBrief(BaseModel):
 
     schema_version: str = "1.0"
+
+    enrichment: BriefEnrichment | None = None
 
     report_id: str
 

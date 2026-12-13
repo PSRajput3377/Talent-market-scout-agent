@@ -69,7 +69,9 @@ def render_markdown(
         "",
     ]
 
-    if analysis is not None:
+    if brief.enrichment is not None:
+        lines.append(escape_markdown(brief.enrichment.executive_summary))
+    elif analysis is not None:
 
         lines.append(
             escape_markdown(
@@ -84,6 +86,9 @@ def render_markdown(
             "unavailable. Verified analytical "
             "results are presented below."
         )
+
+    if brief.enrichment is not None:
+        lines.extend(render_enrichment(brief.enrichment))
 
     lines.extend([
         "",
@@ -427,3 +432,32 @@ def export_report(
         "json": json_path,
         "markdown": markdown_path,
     }
+
+
+def render_enrichment(enrichment) -> list[str]:
+    rec = enrichment.recency
+    hiring = enrichment.hiring_recommendations
+    band = hiring.salary_band
+    lines = ["", "### Market insights", "",
+        "| Finding | Confidence | Supporting postings | Evidence |",
+        "|---|---|---:|---|",
+    ]
+    for item in enrichment.insights:
+        lines.append(f"| {escape_markdown(item.finding)} | {item.confidence.level} | {item.confidence.evidence_count} | {escape_markdown(', '.join(item.evidence_ids))} |")
+    lines.extend(["", "### Posting recency", "",
+        f"- Valid timestamps: {rec.valid_count}; unavailable: {rec.unavailable_count}",
+        f"- Within 7 days: {rec.within_7_days}; within 30 days: {rec.within_30_days}",
+        f"- Median age (days): {format_number(rec.median_age_days)}",
+        "", "### Suggested hiring parameters", "",
+        f"- Job title: {escape_markdown(hiring.suggested_title)} ({hiring.title_confidence.level} confidence; {hiring.title_confidence.evidence_count} exact title matches)",
+        f"- Salary benchmark: {format_salary(band.lower, band.currency)} to {format_salary(band.upper, band.currency)} ({band.period} assumption; {band.confidence.level} confidence; {band.confidence.evidence_count} postings)" if band.lower is not None else "- Salary benchmark: Not available",
+        f"- {escape_markdown(band.guidance)}",
+        "- JD skills to consider:",
+    ])
+    for skill in hiring.jd_skills:
+        lines.append(f"  - {escape_markdown(skill.finding)} ({skill.confidence.evidence_count} postings; {skill.confidence.level} confidence)")
+    if not hiring.jd_skills:
+        lines.append("  - No verified skills available.")
+    lines.extend(["", "### Assumptions", ""])
+    lines.extend(f"- {escape_markdown(a)}" for a in enrichment.assumptions)
+    return lines

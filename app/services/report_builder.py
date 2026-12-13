@@ -1,5 +1,5 @@
-
 from datetime import datetime, timezone
+from app.services.brief_enrichment import build_enrichment
 from uuid import uuid4
 
 from app.graph.state import AgentState
@@ -211,6 +211,7 @@ def build_talent_market_brief(
             company=job.company,
             location=job.location,
             source_url=job.source_url,
+            created_at=job.created_at,
         )
         for index, job in enumerate(
             result.jobs,
@@ -218,7 +219,14 @@ def build_talent_market_brief(
         )
     ]
 
+    enrichment = build_enrichment(requirements.role, result, intelligence, registry)
+    if recommendations is not None:
+        recommendations = recommendations.model_copy(update={"executive_summary": enrichment.executive_summary})
+    notes.append(f"Analyzed {len(result.jobs)} collected postings; skill extraction coverage is reported separately.")
+
     return TalentMarketBrief(
+        schema_version="1.1",
+        enrichment=enrichment,
         report_id=str(uuid4()),
         generated_at=datetime.now(
             timezone.utc
