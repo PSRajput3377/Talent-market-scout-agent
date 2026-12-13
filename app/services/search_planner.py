@@ -64,6 +64,9 @@ def create_search_plan(
         raise ValueError("Empty search query.")
 
     return SearchPlan(
+        title_variants=list(dict.fromkeys(
+            v.strip() for v in intent.title_variants if v.strip()
+        )),
         query=query,
         location=location.strip(),
         country=country,

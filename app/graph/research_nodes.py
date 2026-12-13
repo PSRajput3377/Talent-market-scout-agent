@@ -12,6 +12,7 @@ from app.services.tool_calling import (
 )
 
 from app.tools.job_search import search_jobs
+from app.services.relevance import filter_relevance
 
 
 MAX_BROADENING_ROUNDS = 2
@@ -210,12 +211,25 @@ def execute_search(state: AgentState) -> dict:
             "run_notes": notes,
         }
 
+    result = filter_relevance(
+        result, state.get("role") or plan.query,
+        plan.title_variants, state.get("seniority"),
+    )
+    if result.relevance is not None:
+        counts = result.relevance
+        notes.append(
+            f"Title relevance screening: {counts['relevant']} retained of "
+            f"{counts['collected']} unique collected postings; "
+            f"{counts['uncertain']} uncertain and {counts['irrelevant']} "
+            "irrelevant excluded."
+        )
     attempt = result.model_dump(
         mode="json",
         exclude={"jobs"},
     )
 
     attempt.update(tool_metadata)
+    attempt["title_variants"] = plan.title_variants
 
     history.append(attempt)
 

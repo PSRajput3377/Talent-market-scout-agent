@@ -41,5 +41,8 @@ Location: London, United Kingdom
 Query: Data Scientist
 Country: gb
 
+Provide up to five equivalent job titles in title_variants.
+Do not include adjacent occupations or different specializations.
+Preserve explicit seniority. Return an empty list if uncertain.
 Return the result using the structured schema.
 """

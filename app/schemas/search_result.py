@@ -34,6 +34,8 @@ class SearchResult(BaseModel):
 
     api_requests: int = 0
 
+    relevance: dict[str, int] | None = None
+
     jobs: list[JobPosting] = Field(
         default_factory=list
     )

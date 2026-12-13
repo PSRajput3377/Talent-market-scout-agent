@@ -64,6 +64,15 @@ def build_talent_market_brief(
         "search_history", []
     )
 
+    if result.relevance is not None:
+        limitations.append(
+            "Title relevance is a conservative heuristic using the confirmed role "
+            "and model-proposed equivalent titles; uncertain titles are excluded. "
+            "Location and work mode are not independently verified. Provider "
+            "matching counts are unfiltered, not verified relevant vacancy counts."
+        )
+        notes.append(f"Retained search relevance counts: {result.relevance}.")
+
     recommendations = None
 
     status = intelligence.status

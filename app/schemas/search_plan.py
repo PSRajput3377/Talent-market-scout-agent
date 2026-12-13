@@ -8,6 +8,8 @@ from app.services.job_normalizer import (
 class SearchIntent(BaseModel):
     """LLM-generated search parameters."""
 
+    title_variants: list[str] = Field(default_factory=list, max_length=5)
+
     query: str = Field(min_length=1)
 
     location: str = Field(min_length=1)
@@ -22,6 +24,8 @@ class SearchIntent(BaseModel):
 
 class SearchPlan(BaseModel):
     """Validated and bounded API search plan."""
+
+    title_variants: list[str] = Field(default_factory=list, max_length=5)
 
     query: str
 
