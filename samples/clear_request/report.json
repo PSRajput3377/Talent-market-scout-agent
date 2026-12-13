@@ -1,0 +1,1403 @@
+{
+  "schema_version": "1.1",
+  "enrichment": {
+    "executive_summary": "The provider reported 290 matching advertisements, and the research collected 33 unique job postings across 28 identified employers. Non-predicted salaries were disclosed for 3 of 33 postings; 0 were comparable, with low confidence in compensation benchmarking. A separate provisional salary benchmark assumes an unverified annual period; job advertisements indicate advertised employer demand, not candidate supply or measured hiring difficulty.",
+    "insights": [
+      {
+        "finding": "Collected 33 unique postings.",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 33,
+          "reason": "A moderate sample of postings is available."
+        },
+        "evidence_ids": [
+          "demand.sample"
+        ]
+      },
+      {
+        "finding": "Identified 28 employers.",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 33,
+          "reason": "A moderate sample of postings is available."
+        },
+        "evidence_ids": [
+          "demand.employers"
+        ]
+      },
+      {
+        "finding": "11 of 33 dated postings were created within seven days of retrieval.",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 33,
+          "reason": "A moderate sample of postings is available."
+        },
+        "evidence_ids": [
+          "demand.recency"
+        ]
+      },
+      {
+        "finding": "0 of 33 postings provide comparable salaries; 3 disclosed non-predicted salaries.",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "reason": "Insufficient comparable salary evidence for reliable benchmarking."
+        },
+        "evidence_ids": [
+          "salary.disclosure"
+        ]
+      },
+      {
+        "finding": "Provisional median: INR 1,450,000.00; annual period assumed, not verified.",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 3,
+          "reason": "Salary period is unverified; annual assumption is exploratory only."
+        },
+        "evidence_ids": [
+          "salary.provisional"
+        ]
+      },
+      {
+        "finding": "Business Intelligence",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 5,
+          "reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+        },
+        "evidence_ids": [
+          "skills.1"
+        ]
+      },
+      {
+        "finding": "Data Analytics",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 5,
+          "reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+        },
+        "evidence_ids": [
+          "skills.2"
+        ]
+      },
+      {
+        "finding": "SQL",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 4,
+          "reason": "Limited individual support, frequency or extraction confidence."
+        },
+        "evidence_ids": [
+          "skills.3"
+        ]
+      }
+    ],
+    "recency": {
+      "valid_count": 33,
+      "unavailable_count": 0,
+      "within_7_days": 11,
+      "within_30_days": 26,
+      "median_age_days": 10.27,
+      "confidence": {
+        "level": "Medium",
+        "evidence_count": 33,
+        "reason": "A moderate sample of postings is available."
+      },
+      "posting_ids": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "job_4",
+        "job_5",
+        "job_6",
+        "job_7",
+        "job_8",
+        "job_9",
+        "job_10",
+        "job_11",
+        "job_12",
+        "job_13",
+        "job_14",
+        "job_15",
+        "job_16",
+        "job_17",
+        "job_18",
+        "job_19",
+        "job_20",
+        "job_21",
+        "job_22",
+        "job_23",
+        "job_24",
+        "job_25",
+        "job_26",
+        "job_27",
+        "job_28",
+        "job_29",
+        "job_30",
+        "job_31",
+        "job_32",
+        "job_33"
+      ]
+    },
+    "hiring_recommendations": {
+      "suggested_title": "Data Analyst",
+      "title_confidence": {
+        "level": "Low",
+        "evidence_count": 17,
+        "reason": "Uses the confirmed role; exact title matches do not establish title effectiveness."
+      },
+      "title_evidence_ids": [
+        "recommendation.title"
+      ],
+      "salary_band": {
+        "lower": null,
+        "upper": null,
+        "currency": "INR",
+        "period": "annual",
+        "status": "unavailable",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "reason": "Insufficient comparable salary evidence for reliable benchmarking."
+        },
+        "evidence_ids": [
+          "salary.disclosure"
+        ],
+        "guidance": "Insufficient explicit-period salary observations to suggest a numerical band; any provisional benchmark is research only."
+      },
+      "jd_skills": [
+        {
+          "finding": "Business Intelligence",
+          "confidence": {
+            "level": "Medium",
+            "evidence_count": 5,
+            "reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+          },
+          "evidence_ids": [
+            "skills.1"
+          ]
+        },
+        {
+          "finding": "Data Analytics",
+          "confidence": {
+            "level": "Medium",
+            "evidence_count": 5,
+            "reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+          },
+          "evidence_ids": [
+            "skills.2"
+          ]
+        },
+        {
+          "finding": "SQL",
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 4,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          },
+          "evidence_ids": [
+            "skills.3"
+          ]
+        }
+      ]
+    },
+    "assumptions": [
+      "Only supported explicit salary periods are annualized; unknown periods are excluded from the strict benchmark; missing Adzuna periods may be shown separately under an unverified annual assumption. Currency may be inferred from market country; full-time-equivalent conversions and mixed seniority limit comparability.",
+      "Posting age uses timezone-aware provider creation timestamps relative to retrieval, not vacancy opening dates.",
+      "Collected postings are a non-random sample; provider matches are not verified unique vacancies.",
+      "Confidence and hiring outlook thresholds are engineering heuristics, not calibrated probabilities.",
+      "Suggested title preserves the confirmed role; observed skills are starting points for job description design."
+    ]
+  },
+  "report_id": "b8d90c1b-fd31-45ec-b614-f73bc6b2f706",
+  "generated_at": "2026-12-13T16:04:13.711545+00:00",
+  "title": "Talent Market Brief: Data Analyst — Bangalore",
+  "hiring_requirements": {
+    "original_request": "Data Analyst, Bangalore",
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "seniority": null,
+    "work_mode": null,
+    "requested_currency": null,
+    "clarification_count": 0,
+    "clarification_history": []
+  },
+  "research": {
+    "source": "Adzuna",
+    "query": "Data Analyst",
+    "location": "Bangalore",
+    "country": "in",
+    "currency": "INR",
+    "search_window_days": 60,
+    "retrieved_at": "2026-12-13T16:03:56.166278+00:00",
+    "total_matching_jobs": 290,
+    "raw_jobs_retrieved": 60,
+    "unique_jobs_retrieved": 33,
+    "duplicates_removed": 0,
+    "invalid_records_skipped": 0,
+    "api_requests": 6,
+    "broadening_count": 1,
+    "search_history": [
+      {
+        "query": "Data Analyst",
+        "location": "Bangalore",
+        "country": "in",
+        "currency": "INR",
+        "max_days_old": 30,
+        "retrieved_at": "2026-12-13T16:03:51.425745+00:00",
+        "total_matching_jobs": 198,
+        "raw_jobs_retrieved": 60,
+        "unique_jobs_retrieved": 26,
+        "duplicates_removed": 0,
+        "invalid_records_skipped": 0,
+        "pages_fetched": 3,
+        "api_requests": 3,
+        "relevance": {
+          "collected": 60,
+          "relevant": 26,
+          "uncertain": 34,
+          "irrelevant": 0
+        },
+        "status": "success",
+        "errors": [],
+        "tool_name": "search_jobs",
+        "tool_call_method": "model_bound",
+        "tool_arguments": {
+          "query": "Data Analyst",
+          "location": "Bangalore",
+          "country": "in",
+          "max_pages": 3,
+          "results_per_page": 20,
+          "max_days_old": 30
+        },
+        "tool_fallback_reason": null,
+        "title_variants": [
+          "Data Analyst",
+          "Junior Data Analyst",
+          "Associate Data Analyst",
+          "Business Data Analyst",
+          "Data Reporting Analyst"
+        ]
+      },
+      {
+        "query": "Data Analyst",
+        "location": "Bangalore",
+        "country": "in",
+        "currency": "INR",
+        "max_days_old": 60,
+        "retrieved_at": "2026-12-13T16:03:56.166278+00:00",
+        "total_matching_jobs": 290,
+        "raw_jobs_retrieved": 60,
+        "unique_jobs_retrieved": 33,
+        "duplicates_removed": 0,
+        "invalid_records_skipped": 0,
+        "pages_fetched": 3,
+        "api_requests": 3,
+        "relevance": {
+          "collected": 60,
+          "relevant": 33,
+          "uncertain": 27,
+          "irrelevant": 0
+        },
+        "status": "success",
+        "errors": [],
+        "tool_name": "search_jobs",
+        "tool_call_method": "model_bound",
+        "tool_arguments": {
+          "query": "Data Analyst",
+          "location": "Bangalore",
+          "country": "in",
+          "max_pages": 3,
+          "results_per_page": 20,
+          "max_days_old": 60
+        },
+        "tool_fallback_reason": null,
+        "title_variants": [
+          "Data Analyst",
+          "Junior Data Analyst",
+          "Associate Data Analyst",
+          "Business Data Analyst",
+          "Data Reporting Analyst"
+        ]
+      }
+    ]
+  },
+  "intelligence": {
+    "market": {
+      "demand": {
+        "total_matching_jobs": 290,
+        "sample_size": 33,
+        "unique_employers": 28,
+        "known_employer_postings": 33,
+        "top_employers": [
+          {
+            "company": "Eurofins GSC IT DC",
+            "posting_count": 2,
+            "percentage": 6.06
+          },
+          {
+            "company": "Smiths Detection",
+            "posting_count": 2,
+            "percentage": 6.06
+          },
+          {
+            "company": "Target",
+            "posting_count": 2,
+            "percentage": 6.06
+          },
+          {
+            "company": "Cisco",
+            "posting_count": 2,
+            "percentage": 6.06
+          },
+          {
+            "company": "MiQ",
+            "posting_count": 2,
+            "percentage": 6.06
+          }
+        ],
+        "top_employer_share": 6.06,
+        "sample_coverage_rate": 11.38,
+        "search_window_days": 60,
+        "retrieved_at": "2026-12-13T16:03:56.166278+00:00",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 33,
+          "reason": "A moderate sample of postings is available."
+        }
+      },
+      "salary": {
+        "provisional": {
+          "currency": "INR",
+          "period": "annual_assumed_unverified",
+          "count": 3,
+          "median_salary": 1450000.0,
+          "percentile_25": 1175000.0,
+          "percentile_75": 1525000.0,
+          "posting_ids": [
+            "job_1",
+            "job_20",
+            "job_23"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Salary period is unverified; annual assumption is exploratory only."
+          },
+          "assumption": "Adzuna amounts are treated as annual solely for exploratory research; period is unverified."
+        },
+        "currency": "INR",
+        "salary_period": "annual",
+        "sample_size": 33,
+        "disclosed_count": 3,
+        "predicted_count": 0,
+        "unknown_prediction_count": 0,
+        "missing_salary_count": 30,
+        "disclosure_rate": 9.09,
+        "comparable_count": 0,
+        "comparable_rate": 0.0,
+        "unknown_period_count": 3,
+        "currency_mismatch_count": 0,
+        "conversion_failure_count": 0,
+        "salary_posting_ids": [],
+        "median_salary": null,
+        "percentile_25": null,
+        "percentile_75": null,
+        "interquartile_range": null,
+        "minimum_salary": null,
+        "maximum_salary": null,
+        "methodology": "Uses one representative salary per posting: the midpoint of a disclosed range, or the available bound. Predicted salaries and salaries with unknown prediction status are excluded. Quartiles use inclusive interpolation. Only explicit supported periods and matching currencies are included in the strict benchmark. Missing Adzuna periods may appear separately in a provisional benchmark. Annual factors: monthly 12, weekly 52, daily 260, hourly 2080; full-time equivalents, not guaranteed earnings. Country currency may be inferred.",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "reason": "Insufficient comparable salary evidence for reliable benchmarking."
+        }
+      },
+      "limitations": [
+        "Job advertisements represent advertised employer demand, not candidate supply.",
+        "The collected sample may not be representative of the entire market.",
+        "Provider matching counts are not verified counts of unique vacancies.",
+        "Cross-location duplicate vacancies may remain in the collected sample.",
+        "No eligible disclosed salaries were available. Salary estimates are not reported in the strict benchmark.",
+        "Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.",
+        "A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers."
+      ]
+    },
+    "skills": {
+      "total_postings": 33,
+      "eligible_postings": 33,
+      "analyzed_postings": 33,
+      "missing_description_count": 0,
+      "failed_postings": 0,
+      "batches_attempted": 4,
+      "batches_failed": 0,
+      "extraction_coverage": 100.0,
+      "top_skills": [
+        {
+          "skill": "Business Intelligence",
+          "posting_count": 5,
+          "percentage": 15.15,
+          "evidence_posting_ids": [
+            "job_8",
+            "job_11",
+            "job_12",
+            "job_13",
+            "job_21"
+          ],
+          "confidence": {
+            "level": "Medium",
+            "evidence_count": 5,
+            "reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+          }
+        },
+        {
+          "skill": "Data Analytics",
+          "posting_count": 5,
+          "percentage": 15.15,
+          "evidence_posting_ids": [
+            "job_10",
+            "job_18",
+            "job_21",
+            "job_24",
+            "job_25"
+          ],
+          "confidence": {
+            "level": "Medium",
+            "evidence_count": 5,
+            "reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+          }
+        },
+        {
+          "skill": "SQL",
+          "posting_count": 4,
+          "percentage": 12.12,
+          "evidence_posting_ids": [
+            "job_1",
+            "job_3",
+            "job_10",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 4,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Analytics",
+          "posting_count": 3,
+          "percentage": 9.09,
+          "evidence_posting_ids": [
+            "job_19",
+            "job_27",
+            "job_33"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Automation",
+          "posting_count": 3,
+          "percentage": 9.09,
+          "evidence_posting_ids": [
+            "job_1",
+            "job_7",
+            "job_10"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Data Engineering",
+          "posting_count": 2,
+          "percentage": 6.06,
+          "evidence_posting_ids": [
+            "job_1",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "data pipelines",
+          "posting_count": 2,
+          "percentage": 6.06,
+          "evidence_posting_ids": [
+            "job_1",
+            "job_23"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Power BI",
+          "posting_count": 2,
+          "percentage": 6.06,
+          "evidence_posting_ids": [
+            "job_3",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "advanced analytics",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_11"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Application Development",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_21"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Artificial Intelligence",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_21"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "business storytelling",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_1"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Credit Risk",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_10"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "dashboards",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_23"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "data extraction",
+          "posting_count": 1,
+          "percentage": 3.03,
+          "evidence_posting_ids": [
+            "job_3"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        }
+      ],
+      "confidence": "Medium",
+      "confidence_reason": "Moderate skill extraction evidence is available.",
+      "errors": []
+    },
+    "status": "complete",
+    "limitations": [
+      "Job advertisements represent advertised employer demand, not candidate supply.",
+      "The collected sample may not be representative of the entire market.",
+      "Provider matching counts are not verified counts of unique vacancies.",
+      "Cross-location duplicate vacancies may remain in the collected sample.",
+      "No eligible disclosed salaries were available. Salary estimates are not reported in the strict benchmark.",
+      "Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.",
+      "A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers.",
+      "Skill frequencies are based on available job descriptions, which may be abbreviated by the provider or truncated during analysis."
+    ]
+  },
+  "hiring_outlook": {
+    "classification": "Competitive",
+    "confidence": "Low",
+    "assessment_type": "directional",
+    "rationale": "The sample contains 33 postings across 28 identified employers, supporting a provisional Competitive outlook.",
+    "evidence_ids": [
+      "demand.sample",
+      "demand.employers",
+      "salary.disclosure",
+      "demand.matching_jobs"
+    ],
+    "limitations": [
+      "Candidate supply is not measured.",
+      "Applicant volumes and time-to-hire data are unavailable.",
+      "No comparative market baseline is available for classifying hiring difficulty.",
+      "Provider matching advertisements are not verified unique vacancies.",
+      "The hiring outlook is a directional planning classification, not a measured prediction of hiring difficulty.",
+      "The Favourable classification requires candidate supply evidence that is not available from the current data source.",
+      "The 30-day equivalent is a simple normalization of provider matching counts, not an observed monthly posting rate.",
+      "Outlook thresholds are uncalibrated engineering heuristics: minimum sample 30, elevated pressure sample 50, 30-day equivalent advertisements 1000, minimum employers 20, employer identification coverage 80.0%.",
+      "Limited disclosed salary evidence reduces compensation benchmarking reliability."
+    ],
+    "candidate_supply_available": false
+  },
+  "recommendation_analysis": {
+    "executive_summary": "The provider reported 290 matching advertisements, and the research collected 33 unique job postings across 28 identified employers. Non-predicted salaries were disclosed for 3 of 33 postings; 0 were comparable, with low confidence in compensation benchmarking. A separate provisional salary benchmark assumes an unverified annual period; job advertisements indicate advertised employer demand, not candidate supply or measured hiring difficulty.",
+    "recommendations": [
+      {
+        "category": "Skills",
+        "priority": "High",
+        "action": "Review Business Intelligence, Data Analytics when designing screening criteria.",
+        "rationale": "Observed skill mentions provide screening context but do not establish mandatory requirements.",
+        "evidence": [
+          {
+            "evidence_id": "skills.1",
+            "observation": "{\"confidence\": \"Medium\", \"confidence_reason\": \"At least 5 supporting postings, 10% frequency and at least Medium extraction confidence.\", \"evidence_count\": 5, \"percentage\": 15.15, \"posting_count\": 5, \"posting_ids\": [\"job_8\", \"job_11\", \"job_12\", \"job_13\", \"job_21\"], \"skill\": \"Business Intelligence\"}"
+          },
+          {
+            "evidence_id": "skills.2",
+            "observation": "{\"confidence\": \"Medium\", \"confidence_reason\": \"At least 5 supporting postings, 10% frequency and at least Medium extraction confidence.\", \"evidence_count\": 5, \"percentage\": 15.15, \"posting_count\": 5, \"posting_ids\": [\"job_10\", \"job_18\", \"job_21\", \"job_24\", \"job_25\"], \"skill\": \"Data Analytics\"}"
+          }
+        ],
+        "confidence": "Medium"
+      },
+      {
+        "category": "Compensation",
+        "priority": "High",
+        "action": "Collect additional comparable salary benchmarks before setting an offer range.",
+        "rationale": "Salary observations require validation of coverage, pay period and role fit before use in offer decisions.",
+        "evidence": [
+          {
+            "evidence_id": "salary.disclosure",
+            "observation": "{\"comparable_count\": 0, \"comparable_rate\": 0.0, \"confidence\": \"Low\", \"description\": \"Non-predicted disclosures and comparable salary coverage.\", \"disclosed_count\": 3, \"disclosure_rate\": 9.09, \"sample_size\": 33}"
+          },
+          {
+            "evidence_id": "salary.provisional",
+            "observation": "{\"assumption\": \"Adzuna amounts are treated as annual solely for exploratory research; period is unverified.\", \"confidence\": \"Low\", \"count\": 3, \"currency\": \"INR\", \"description\": \"Exploratory only; not verified annual compensation or an offer recommendation.\", \"evidence_count\": 3, \"median_salary\": 1450000.0, \"percentile_25\": 1175000.0, \"percentile_75\": 1525000.0, \"period\": \"annual_assumed_unverified\", \"posting_ids\": [\"job_1\", \"job_20\", \"job_23\"]}"
+          }
+        ],
+        "confidence": "Low"
+      },
+      {
+        "category": "Sourcing",
+        "priority": "Medium",
+        "action": "Monitor relevant job advertisements and validate sourcing channels.",
+        "rationale": "Advertisement evidence describes observed recruitment activity, not candidate supply or hiring outcomes.",
+        "evidence": [
+          {
+            "evidence_id": "demand.employers",
+            "observation": "{\"confidence\": \"Medium\", \"description\": \"Unique employers identified in the collected sample.\", \"sample_size\": 33, \"value\": 28}"
+          },
+          {
+            "evidence_id": "demand.concentration",
+            "observation": "{\"confidence\": \"Medium\", \"description\": \"Share of postings attributed to the leading employer.\", \"unit\": \"percent\", \"value\": 6.06}"
+          }
+        ],
+        "confidence": "Medium"
+      }
+    ],
+    "caveats": [
+      "Recommendations are suggested recruitment actions rather than measured market outcomes.",
+      "Candidate supply is not measured."
+    ],
+    "rejected_count": 0,
+    "rejection_reasons": [],
+    "generation_method": "ai",
+    "fallback_reason": null
+  },
+  "evidence_registry": {
+    "demand.matching_jobs": {
+      "value": 290,
+      "sample_size": 33,
+      "window_days": 60,
+      "confidence": "Medium",
+      "description": "Provider-reported matching job advertisements."
+    },
+    "demand.sample": {
+      "value": 33,
+      "confidence": "Medium",
+      "description": "Unique collected job postings."
+    },
+    "demand.employers": {
+      "value": 28,
+      "sample_size": 33,
+      "confidence": "Medium",
+      "description": "Unique employers identified in the collected sample."
+    },
+    "demand.concentration": {
+      "value": 6.06,
+      "unit": "percent",
+      "confidence": "Medium",
+      "description": "Share of postings attributed to the leading employer."
+    },
+    "salary.disclosure": {
+      "disclosed_count": 3,
+      "sample_size": 33,
+      "disclosure_rate": 9.09,
+      "comparable_count": 0,
+      "comparable_rate": 0.0,
+      "confidence": "Low",
+      "description": "Non-predicted disclosures and comparable salary coverage."
+    },
+    "salary.excluded_predictions": {
+      "value": 0,
+      "description": "Provider-predicted salaries excluded from the benchmark."
+    },
+    "salary.provisional": {
+      "currency": "INR",
+      "period": "annual_assumed_unverified",
+      "count": 3,
+      "median_salary": 1450000.0,
+      "percentile_25": 1175000.0,
+      "percentile_75": 1525000.0,
+      "posting_ids": [
+        "job_1",
+        "job_20",
+        "job_23"
+      ],
+      "confidence": "Low",
+      "assumption": "Adzuna amounts are treated as annual solely for exploratory research; period is unverified.",
+      "evidence_count": 3,
+      "description": "Exploratory only; not verified annual compensation or an offer recommendation."
+    },
+    "skills.coverage": {
+      "analyzed_postings": 33,
+      "total_postings": 33,
+      "coverage": 100.0,
+      "confidence": "Medium"
+    },
+    "skills.1": {
+      "skill": "Business Intelligence",
+      "posting_count": 5,
+      "percentage": 15.15,
+      "posting_ids": [
+        "job_8",
+        "job_11",
+        "job_12",
+        "job_13",
+        "job_21"
+      ],
+      "confidence": "Medium",
+      "confidence_reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence.",
+      "evidence_count": 5
+    },
+    "skills.2": {
+      "skill": "Data Analytics",
+      "posting_count": 5,
+      "percentage": 15.15,
+      "posting_ids": [
+        "job_10",
+        "job_18",
+        "job_21",
+        "job_24",
+        "job_25"
+      ],
+      "confidence": "Medium",
+      "confidence_reason": "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence.",
+      "evidence_count": 5
+    },
+    "skills.3": {
+      "skill": "SQL",
+      "posting_count": 4,
+      "percentage": 12.12,
+      "posting_ids": [
+        "job_1",
+        "job_3",
+        "job_10",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 4
+    },
+    "skills.4": {
+      "skill": "Analytics",
+      "posting_count": 3,
+      "percentage": 9.09,
+      "posting_ids": [
+        "job_19",
+        "job_27",
+        "job_33"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 3
+    },
+    "skills.5": {
+      "skill": "Automation",
+      "posting_count": 3,
+      "percentage": 9.09,
+      "posting_ids": [
+        "job_1",
+        "job_7",
+        "job_10"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 3
+    },
+    "skills.6": {
+      "skill": "Data Engineering",
+      "posting_count": 2,
+      "percentage": 6.06,
+      "posting_ids": [
+        "job_1",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.7": {
+      "skill": "data pipelines",
+      "posting_count": 2,
+      "percentage": 6.06,
+      "posting_ids": [
+        "job_1",
+        "job_23"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.8": {
+      "skill": "Power BI",
+      "posting_count": 2,
+      "percentage": 6.06,
+      "posting_ids": [
+        "job_3",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.9": {
+      "skill": "advanced analytics",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_11"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.10": {
+      "skill": "Application Development",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_21"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.11": {
+      "skill": "Artificial Intelligence",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_21"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.12": {
+      "skill": "business storytelling",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_1"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.13": {
+      "skill": "Credit Risk",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_10"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.14": {
+      "skill": "dashboards",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_23"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.15": {
+      "skill": "data extraction",
+      "posting_count": 1,
+      "percentage": 3.03,
+      "posting_ids": [
+        "job_3"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "demand.recency": {
+      "valid_count": 33,
+      "unavailable_count": 0,
+      "within_7_days": 11,
+      "within_30_days": 26,
+      "median_age_days": 10.27,
+      "confidence": {
+        "level": "Medium",
+        "evidence_count": 33,
+        "reason": "A moderate sample of postings is available."
+      },
+      "posting_ids": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "job_4",
+        "job_5",
+        "job_6",
+        "job_7",
+        "job_8",
+        "job_9",
+        "job_10",
+        "job_11",
+        "job_12",
+        "job_13",
+        "job_14",
+        "job_15",
+        "job_16",
+        "job_17",
+        "job_18",
+        "job_19",
+        "job_20",
+        "job_21",
+        "job_22",
+        "job_23",
+        "job_24",
+        "job_25",
+        "job_26",
+        "job_27",
+        "job_28",
+        "job_29",
+        "job_30",
+        "job_31",
+        "job_32",
+        "job_33"
+      ]
+    },
+    "recommendation.title": {
+      "value": "Data Analyst",
+      "posting_ids": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "job_4",
+        "job_5",
+        "job_6",
+        "job_7",
+        "job_8",
+        "job_9",
+        "job_10",
+        "job_11",
+        "job_12",
+        "job_13",
+        "job_14",
+        "job_15",
+        "job_16",
+        "job_17"
+      ],
+      "evidence_count": 17,
+      "confidence": "Low",
+      "description": "Confirmed requested title; exact normalized title matches only."
+    }
+  },
+  "posting_references": [
+    {
+      "evidence_posting_id": "job_1",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_2",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_3",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_4",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_5",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_6",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_7",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_8",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_9",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_10",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_11",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_12",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_13",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_14",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_15",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_16",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_17",
+      "provider_job_id": null,
+      "title": "Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_18",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_19",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_20",
+      "provider_job_id": null,
+      "title": "Sr. Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_21",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_22",
+      "provider_job_id": null,
+      "title": "Data Analyst II",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_23",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_24",
+      "provider_job_id": null,
+      "title": "Data Analyst Intern",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_25",
+      "provider_job_id": null,
+      "title": "(Senior) Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_26",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_27",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_28",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_29",
+      "provider_job_id": null,
+      "title": "Principal Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_30",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_31",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_32",
+      "provider_job_id": null,
+      "title": "Sr. Data Analyst",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_33",
+      "provider_job_id": null,
+      "title": "Senior Data Analyst II",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    }
+  ],
+  "status": "complete",
+  "limitations": [
+    "Job advertisements represent advertised employer demand, not candidate supply.",
+    "The collected sample may not be representative of the entire market.",
+    "Provider matching counts are not verified counts of unique vacancies.",
+    "Cross-location duplicate vacancies may remain in the collected sample.",
+    "No eligible disclosed salaries were available. Salary estimates are not reported in the strict benchmark.",
+    "Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.",
+    "A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers.",
+    "Skill frequencies are based on available job descriptions, which may be abbreviated by the provider or truncated during analysis.",
+    "Title relevance is a conservative heuristic using the confirmed role and model-proposed equivalent titles; uncertain titles are excluded. Location and work mode are not independently verified. Provider matching counts are unfiltered, not verified relevant vacancy counts.",
+    "Recommendations are suggested recruitment actions rather than measured market outcomes.",
+    "Candidate supply is not measured.",
+    "Applicant volumes and time-to-hire data are unavailable.",
+    "No comparative market baseline is available for classifying hiring difficulty.",
+    "Provider matching advertisements are not verified unique vacancies.",
+    "The hiring outlook is a directional planning classification, not a measured prediction of hiring difficulty.",
+    "The Favourable classification requires candidate supply evidence that is not available from the current data source.",
+    "The 30-day equivalent is a simple normalization of provider matching counts, not an observed monthly posting rate.",
+    "Outlook thresholds are uncalibrated engineering heuristics: minimum sample 30, elevated pressure sample 50, 30-day equivalent advertisements 1000, minimum employers 20, employer identification coverage 80.0%.",
+    "Limited disclosed salary evidence reduces compensation benchmarking reliability."
+  ],
+  "run_notes": [
+    "Model-bound search_jobs tool call validated for the 30-day search window.",
+    "Title relevance screening: 26 retained of 60 unique collected postings; 34 uncertain and 0 irrelevant excluded.",
+    "Search broadened to 60 days because the evidence sample was insufficient.",
+    "Model-bound search_jobs tool call validated for the 60-day search window.",
+    "Title relevance screening: 33 retained of 60 unique collected postings; 27 uncertain and 0 irrelevant excluded.",
+    "Retained search relevance counts: {'collected': 60, 'relevant': 33, 'uncertain': 27, 'irrelevant': 0}.",
+    "Analyzed 33 collected postings; skill extraction coverage is reported separately.",
+    "Public research sample derived from the original live export. Individual provider identifiers, URLs, employer, location and timestamp fields in posting references are redacted; aggregate findings and internal evidence IDs are unchanged. Source: The Adzuna API (https://www.adzuna.in/). Original posting-level verification requires the private export."
+  ],
+  "errors": []
+}

@@ -1,0 +1,1279 @@
+{
+  "schema_version": "1.1",
+  "enrichment": {
+    "executive_summary": "The provider reported 3,982 matching advertisements, and the research collected 21 unique job postings across 11 identified employers. Non-predicted salaries were disclosed for 2 of 21 postings; 0 were comparable, with low confidence in compensation benchmarking. A separate provisional salary benchmark assumes an unverified annual period; job advertisements indicate advertised employer demand, not candidate supply or measured hiring difficulty.",
+    "insights": [
+      {
+        "finding": "Collected 21 unique postings.",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 21,
+          "reason": "A moderate sample of postings is available."
+        },
+        "evidence_ids": [
+          "demand.sample"
+        ]
+      },
+      {
+        "finding": "Identified 11 employers.",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 21,
+          "reason": "A moderate sample of postings is available."
+        },
+        "evidence_ids": [
+          "demand.employers"
+        ]
+      },
+      {
+        "finding": "14 of 21 dated postings were created within seven days of retrieval.",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 21,
+          "reason": "A moderate sample of postings is available."
+        },
+        "evidence_ids": [
+          "demand.recency"
+        ]
+      },
+      {
+        "finding": "0 of 21 postings provide comparable salaries; 2 disclosed non-predicted salaries.",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "reason": "Insufficient comparable salary evidence for reliable benchmarking."
+        },
+        "evidence_ids": [
+          "salary.disclosure"
+        ]
+      },
+      {
+        "finding": "Provisional median: USD 167,500.00; annual period assumed, not verified.",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 2,
+          "reason": "Salary period is unverified; annual assumption is exploratory only."
+        },
+        "evidence_ids": [
+          "salary.provisional"
+        ]
+      },
+      {
+        "finding": "C++",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 3,
+          "reason": "Limited individual support, frequency or extraction confidence."
+        },
+        "evidence_ids": [
+          "skills.1"
+        ]
+      },
+      {
+        "finding": "Linux",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 3,
+          "reason": "Limited individual support, frequency or extraction confidence."
+        },
+        "evidence_ids": [
+          "skills.2"
+        ]
+      },
+      {
+        "finding": "C",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 2,
+          "reason": "Limited individual support, frequency or extraction confidence."
+        },
+        "evidence_ids": [
+          "skills.3"
+        ]
+      }
+    ],
+    "recency": {
+      "valid_count": 21,
+      "unavailable_count": 0,
+      "within_7_days": 14,
+      "within_30_days": 21,
+      "median_age_days": 5.2,
+      "confidence": {
+        "level": "Medium",
+        "evidence_count": 21,
+        "reason": "A moderate sample of postings is available."
+      },
+      "posting_ids": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "job_4",
+        "job_5",
+        "job_6",
+        "job_7",
+        "job_8",
+        "job_9",
+        "job_10",
+        "job_11",
+        "job_12",
+        "job_13",
+        "job_14",
+        "job_15",
+        "job_16",
+        "job_17",
+        "job_18",
+        "job_19",
+        "job_20",
+        "job_21"
+      ]
+    },
+    "hiring_recommendations": {
+      "suggested_title": "Software Engineer",
+      "title_confidence": {
+        "level": "Low",
+        "evidence_count": 6,
+        "reason": "Uses the confirmed role; exact title matches do not establish title effectiveness."
+      },
+      "title_evidence_ids": [
+        "recommendation.title"
+      ],
+      "salary_band": {
+        "lower": null,
+        "upper": null,
+        "currency": "USD",
+        "period": "annual",
+        "status": "unavailable",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "reason": "Insufficient comparable salary evidence for reliable benchmarking."
+        },
+        "evidence_ids": [
+          "salary.disclosure"
+        ],
+        "guidance": "Insufficient explicit-period salary observations to suggest a numerical band; any provisional benchmark is research only."
+      },
+      "jd_skills": [
+        {
+          "finding": "C++",
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          },
+          "evidence_ids": [
+            "skills.1"
+          ]
+        },
+        {
+          "finding": "Linux",
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          },
+          "evidence_ids": [
+            "skills.2"
+          ]
+        },
+        {
+          "finding": "C",
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          },
+          "evidence_ids": [
+            "skills.3"
+          ]
+        }
+      ]
+    },
+    "assumptions": [
+      "Only supported explicit salary periods are annualized; unknown periods are excluded from the strict benchmark; missing Adzuna periods may be shown separately under an unverified annual assumption. Currency may be inferred from market country; full-time-equivalent conversions and mixed seniority limit comparability.",
+      "Posting age uses timezone-aware provider creation timestamps relative to retrieval, not vacancy opening dates.",
+      "Collected postings are a non-random sample; provider matches are not verified unique vacancies.",
+      "Confidence and hiring outlook thresholds are engineering heuristics, not calibrated probabilities.",
+      "Suggested title preserves the confirmed role; observed skills are starting points for job description design."
+    ]
+  },
+  "report_id": "fe18d48f-e846-43a6-b87d-23a4af3cef6d",
+  "generated_at": "2026-12-13T16:05:07.930622+00:00",
+  "title": "Talent Market Brief: Software Engineer — Texas",
+  "hiring_requirements": {
+    "original_request": "Engineer, Texas",
+    "role": "Software Engineer",
+    "location": "Texas",
+    "seniority": null,
+    "work_mode": null,
+    "requested_currency": null,
+    "clarification_count": 1,
+    "clarification_history": [
+      "Question: What type of engineer are you hiring?\nAnswer: Software Engineer"
+    ]
+  },
+  "research": {
+    "source": "Adzuna",
+    "query": "Software Engineer",
+    "location": "Texas",
+    "country": "us",
+    "currency": "USD",
+    "search_window_days": 30,
+    "retrieved_at": "2026-12-13T16:04:45.820098+00:00",
+    "total_matching_jobs": 3982,
+    "raw_jobs_retrieved": 60,
+    "unique_jobs_retrieved": 21,
+    "duplicates_removed": 0,
+    "invalid_records_skipped": 0,
+    "api_requests": 9,
+    "broadening_count": 2,
+    "search_history": [
+      {
+        "query": "Software Engineer",
+        "location": "Texas",
+        "country": "us",
+        "currency": "USD",
+        "max_days_old": 30,
+        "retrieved_at": "2026-12-13T16:04:45.820098+00:00",
+        "total_matching_jobs": 3982,
+        "raw_jobs_retrieved": 60,
+        "unique_jobs_retrieved": 21,
+        "duplicates_removed": 0,
+        "invalid_records_skipped": 0,
+        "pages_fetched": 3,
+        "api_requests": 3,
+        "relevance": {
+          "collected": 60,
+          "relevant": 21,
+          "uncertain": 39,
+          "irrelevant": 0
+        },
+        "status": "success",
+        "errors": [],
+        "tool_name": "search_jobs",
+        "tool_call_method": "model_bound",
+        "tool_arguments": {
+          "query": "Software Engineer",
+          "location": "Texas",
+          "country": "us",
+          "max_pages": 3,
+          "results_per_page": 20,
+          "max_days_old": 30
+        },
+        "tool_fallback_reason": null,
+        "title_variants": [
+          "Software Developer",
+          "Backend Engineer",
+          "Frontend Engineer",
+          "Full Stack Engineer",
+          "Applications Engineer"
+        ]
+      },
+      {
+        "query": "Software Engineer",
+        "location": "Texas",
+        "country": "us",
+        "currency": "USD",
+        "max_days_old": 60,
+        "retrieved_at": "2026-12-13T16:04:49.952358+00:00",
+        "total_matching_jobs": 6017,
+        "raw_jobs_retrieved": 60,
+        "unique_jobs_retrieved": 21,
+        "duplicates_removed": 0,
+        "invalid_records_skipped": 0,
+        "pages_fetched": 3,
+        "api_requests": 3,
+        "relevance": {
+          "collected": 60,
+          "relevant": 21,
+          "uncertain": 39,
+          "irrelevant": 0
+        },
+        "status": "success",
+        "errors": [],
+        "tool_name": "search_jobs",
+        "tool_call_method": "model_bound",
+        "tool_arguments": {
+          "query": "Software Engineer",
+          "location": "Texas",
+          "country": "us",
+          "max_pages": 3,
+          "results_per_page": 20,
+          "max_days_old": 60
+        },
+        "tool_fallback_reason": null,
+        "title_variants": [
+          "Software Developer",
+          "Backend Engineer",
+          "Frontend Engineer",
+          "Full Stack Engineer",
+          "Applications Engineer"
+        ]
+      },
+      {
+        "query": "Software Engineer",
+        "location": "Texas",
+        "country": "us",
+        "currency": "USD",
+        "max_days_old": 90,
+        "retrieved_at": "2026-12-13T16:04:53.881561+00:00",
+        "total_matching_jobs": 7186,
+        "raw_jobs_retrieved": 60,
+        "unique_jobs_retrieved": 21,
+        "duplicates_removed": 0,
+        "invalid_records_skipped": 0,
+        "pages_fetched": 3,
+        "api_requests": 3,
+        "relevance": {
+          "collected": 60,
+          "relevant": 21,
+          "uncertain": 39,
+          "irrelevant": 0
+        },
+        "status": "success",
+        "errors": [],
+        "tool_name": "search_jobs",
+        "tool_call_method": "model_bound",
+        "tool_arguments": {
+          "query": "Software Engineer",
+          "location": "Texas",
+          "country": "us",
+          "max_pages": 3,
+          "results_per_page": 20,
+          "max_days_old": 90
+        },
+        "tool_fallback_reason": null,
+        "title_variants": [
+          "Software Developer",
+          "Backend Engineer",
+          "Frontend Engineer",
+          "Full Stack Engineer",
+          "Applications Engineer"
+        ]
+      }
+    ]
+  },
+  "intelligence": {
+    "market": {
+      "demand": {
+        "total_matching_jobs": 3982,
+        "sample_size": 21,
+        "unique_employers": 11,
+        "known_employer_postings": 21,
+        "top_employers": [
+          {
+            "company": "Judge Group, Inc.",
+            "posting_count": 4,
+            "percentage": 19.05
+          },
+          {
+            "company": "dbt Labs",
+            "posting_count": 3,
+            "percentage": 14.29
+          },
+          {
+            "company": "Apex Systems",
+            "posting_count": 3,
+            "percentage": 14.29
+          },
+          {
+            "company": "Housecall Pro",
+            "posting_count": 3,
+            "percentage": 14.29
+          },
+          {
+            "company": "Jobot",
+            "posting_count": 2,
+            "percentage": 9.52
+          }
+        ],
+        "top_employer_share": 19.05,
+        "sample_coverage_rate": 0.53,
+        "search_window_days": 30,
+        "retrieved_at": "2026-12-13T16:04:45.820098+00:00",
+        "confidence": {
+          "level": "Medium",
+          "evidence_count": 21,
+          "reason": "A moderate sample of postings is available."
+        }
+      },
+      "salary": {
+        "provisional": {
+          "currency": "USD",
+          "period": "annual_assumed_unverified",
+          "count": 2,
+          "median_salary": 167500.0,
+          "percentile_25": 151250.0,
+          "percentile_75": 183750.0,
+          "posting_ids": [
+            "job_1",
+            "job_8"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Salary period is unverified; annual assumption is exploratory only."
+          },
+          "assumption": "Adzuna amounts are treated as annual solely for exploratory research; period is unverified."
+        },
+        "currency": "USD",
+        "salary_period": "annual",
+        "sample_size": 21,
+        "disclosed_count": 2,
+        "predicted_count": 19,
+        "unknown_prediction_count": 0,
+        "missing_salary_count": 0,
+        "disclosure_rate": 9.52,
+        "comparable_count": 0,
+        "comparable_rate": 0.0,
+        "unknown_period_count": 2,
+        "currency_mismatch_count": 0,
+        "conversion_failure_count": 0,
+        "salary_posting_ids": [],
+        "median_salary": null,
+        "percentile_25": null,
+        "percentile_75": null,
+        "interquartile_range": null,
+        "minimum_salary": null,
+        "maximum_salary": null,
+        "methodology": "Uses one representative salary per posting: the midpoint of a disclosed range, or the available bound. Predicted salaries and salaries with unknown prediction status are excluded. Quartiles use inclusive interpolation. Only explicit supported periods and matching currencies are included in the strict benchmark. Missing Adzuna periods may appear separately in a provisional benchmark. Annual factors: monthly 12, weekly 52, daily 260, hourly 2080; full-time equivalents, not guaranteed earnings. Country currency may be inferred.",
+        "confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "reason": "Insufficient comparable salary evidence for reliable benchmarking."
+        }
+      },
+      "limitations": [
+        "Job advertisements represent advertised employer demand, not candidate supply.",
+        "The collected sample may not be representative of the entire market.",
+        "Provider matching counts are not verified counts of unique vacancies.",
+        "Cross-location duplicate vacancies may remain in the collected sample.",
+        "The evidence sample is below the target of 30 postings.",
+        "No eligible disclosed salaries were available. Salary estimates are not reported in the strict benchmark.",
+        "19 provider-predicted salary values were excluded from the primary salary benchmark.",
+        "Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.",
+        "A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers."
+      ]
+    },
+    "skills": {
+      "total_postings": 21,
+      "eligible_postings": 21,
+      "analyzed_postings": 21,
+      "missing_description_count": 0,
+      "failed_postings": 0,
+      "batches_attempted": 3,
+      "batches_failed": 0,
+      "extraction_coverage": 100.0,
+      "top_skills": [
+        {
+          "skill": "C++",
+          "posting_count": 3,
+          "percentage": 14.29,
+          "evidence_posting_ids": [
+            "job_8",
+            "job_9",
+            "job_18"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Linux",
+          "posting_count": 3,
+          "percentage": 14.29,
+          "evidence_posting_ids": [
+            "job_2",
+            "job_8",
+            "job_9"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 3,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "C",
+          "posting_count": 2,
+          "percentage": 9.52,
+          "evidence_posting_ids": [
+            "job_2",
+            "job_9"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Git",
+          "posting_count": 2,
+          "percentage": 9.52,
+          "evidence_posting_ids": [
+            "job_3",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Microservices",
+          "posting_count": 2,
+          "percentage": 9.52,
+          "evidence_posting_ids": [
+            "job_12",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "React",
+          "posting_count": 2,
+          "percentage": 9.52,
+          "evidence_posting_ids": [
+            "job_3",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Spring Boot",
+          "posting_count": 2,
+          "percentage": 9.52,
+          "evidence_posting_ids": [
+            "job_12",
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 2,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": ".NET",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_20"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Agile development practices",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_18"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Algorithms",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_8"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Angular",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_19"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "automated testing",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_18"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "Automation",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_13"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "AWS",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_21"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        },
+        {
+          "skill": "AWS Cloud technologies",
+          "posting_count": 1,
+          "percentage": 4.76,
+          "evidence_posting_ids": [
+            "job_12"
+          ],
+          "confidence": {
+            "level": "Low",
+            "evidence_count": 1,
+            "reason": "Limited individual support, frequency or extraction confidence."
+          }
+        }
+      ],
+      "confidence": "Medium",
+      "confidence_reason": "Moderate skill extraction evidence is available.",
+      "errors": []
+    },
+    "status": "insufficient_evidence",
+    "limitations": [
+      "Job advertisements represent advertised employer demand, not candidate supply.",
+      "The collected sample may not be representative of the entire market.",
+      "Provider matching counts are not verified counts of unique vacancies.",
+      "Cross-location duplicate vacancies may remain in the collected sample.",
+      "The evidence sample is below the target of 30 postings.",
+      "No eligible disclosed salaries were available. Salary estimates are not reported in the strict benchmark.",
+      "19 provider-predicted salary values were excluded from the primary salary benchmark.",
+      "Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.",
+      "A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers.",
+      "Skill frequencies are based on available job descriptions, which may be abbreviated by the provider or truncated during analysis."
+    ]
+  },
+  "hiring_outlook": {
+    "classification": "Competitive",
+    "confidence": "Low",
+    "assessment_type": "directional",
+    "rationale": "Insufficient evidence from 21 collected postings; Competitive is a provisional planning classification.",
+    "evidence_ids": [
+      "demand.sample",
+      "demand.employers",
+      "salary.disclosure",
+      "demand.matching_jobs"
+    ],
+    "limitations": [
+      "Candidate supply is not measured.",
+      "Applicant volumes and time-to-hire data are unavailable.",
+      "No comparative market baseline is available for classifying hiring difficulty.",
+      "Provider matching advertisements are not verified unique vacancies.",
+      "The hiring outlook is a directional planning classification, not a measured prediction of hiring difficulty.",
+      "The Favourable classification requires candidate supply evidence that is not available from the current data source.",
+      "The 30-day equivalent is a simple normalization of provider matching counts, not an observed monthly posting rate.",
+      "Outlook thresholds are uncalibrated engineering heuristics: minimum sample 30, elevated pressure sample 50, 30-day equivalent advertisements 1000, minimum employers 20, employer identification coverage 80.0%.",
+      "Limited disclosed salary evidence reduces compensation benchmarking reliability."
+    ],
+    "candidate_supply_available": false
+  },
+  "recommendation_analysis": {
+    "executive_summary": "The provider reported 3,982 matching advertisements, and the research collected 21 unique job postings across 11 identified employers. Non-predicted salaries were disclosed for 2 of 21 postings; 0 were comparable, with low confidence in compensation benchmarking. A separate provisional salary benchmark assumes an unverified annual period; job advertisements indicate advertised employer demand, not candidate supply or measured hiring difficulty.",
+    "recommendations": [
+      {
+        "category": "Compensation",
+        "priority": "High",
+        "action": "Collect additional comparable salary benchmarks before setting an offer range.",
+        "rationale": "Salary observations require validation of coverage, pay period and role fit before use in offer decisions.",
+        "evidence": [
+          {
+            "evidence_id": "salary.disclosure",
+            "observation": "{\"comparable_count\": 0, \"comparable_rate\": 0.0, \"confidence\": \"Low\", \"description\": \"Non-predicted disclosures and comparable salary coverage.\", \"disclosed_count\": 2, \"disclosure_rate\": 9.52, \"sample_size\": 21}"
+          },
+          {
+            "evidence_id": "salary.provisional",
+            "observation": "{\"assumption\": \"Adzuna amounts are treated as annual solely for exploratory research; period is unverified.\", \"confidence\": \"Low\", \"count\": 2, \"currency\": \"USD\", \"description\": \"Exploratory only; not verified annual compensation or an offer recommendation.\", \"evidence_count\": 2, \"median_salary\": 167500.0, \"percentile_25\": 151250.0, \"percentile_75\": 183750.0, \"period\": \"annual_assumed_unverified\", \"posting_ids\": [\"job_1\", \"job_8\"]}"
+          }
+        ],
+        "confidence": "Low"
+      },
+      {
+        "category": "Skills",
+        "priority": "Medium",
+        "action": "Review C++, Linux when designing screening criteria.",
+        "rationale": "Observed skill mentions provide screening context but do not establish mandatory requirements.",
+        "evidence": [
+          {
+            "evidence_id": "skills.1",
+            "observation": "{\"confidence\": \"Low\", \"confidence_reason\": \"Limited individual support, frequency or extraction confidence.\", \"evidence_count\": 3, \"percentage\": 14.29, \"posting_count\": 3, \"posting_ids\": [\"job_8\", \"job_9\", \"job_18\"], \"skill\": \"C++\"}"
+          },
+          {
+            "evidence_id": "skills.2",
+            "observation": "{\"confidence\": \"Low\", \"confidence_reason\": \"Limited individual support, frequency or extraction confidence.\", \"evidence_count\": 3, \"percentage\": 14.29, \"posting_count\": 3, \"posting_ids\": [\"job_2\", \"job_8\", \"job_9\"], \"skill\": \"Linux\"}"
+          }
+        ],
+        "confidence": "Low"
+      }
+    ],
+    "caveats": [
+      "Recommendations are suggested recruitment actions rather than measured market outcomes.",
+      "Candidate supply is not measured.",
+      "1 recommendations were excluded by grounding validation."
+    ],
+    "rejected_count": 1,
+    "rejection_reasons": [
+      "Numerical expression in generated prose"
+    ],
+    "generation_method": "ai",
+    "fallback_reason": null
+  },
+  "evidence_registry": {
+    "demand.matching_jobs": {
+      "value": 3982,
+      "sample_size": 21,
+      "window_days": 30,
+      "confidence": "Medium",
+      "description": "Provider-reported matching job advertisements."
+    },
+    "demand.sample": {
+      "value": 21,
+      "confidence": "Medium",
+      "description": "Unique collected job postings."
+    },
+    "demand.employers": {
+      "value": 11,
+      "sample_size": 21,
+      "confidence": "Medium",
+      "description": "Unique employers identified in the collected sample."
+    },
+    "demand.concentration": {
+      "value": 19.05,
+      "unit": "percent",
+      "confidence": "Medium",
+      "description": "Share of postings attributed to the leading employer."
+    },
+    "salary.disclosure": {
+      "disclosed_count": 2,
+      "sample_size": 21,
+      "disclosure_rate": 9.52,
+      "comparable_count": 0,
+      "comparable_rate": 0.0,
+      "confidence": "Low",
+      "description": "Non-predicted disclosures and comparable salary coverage."
+    },
+    "salary.excluded_predictions": {
+      "value": 19,
+      "description": "Provider-predicted salaries excluded from the benchmark."
+    },
+    "salary.provisional": {
+      "currency": "USD",
+      "period": "annual_assumed_unverified",
+      "count": 2,
+      "median_salary": 167500.0,
+      "percentile_25": 151250.0,
+      "percentile_75": 183750.0,
+      "posting_ids": [
+        "job_1",
+        "job_8"
+      ],
+      "confidence": "Low",
+      "assumption": "Adzuna amounts are treated as annual solely for exploratory research; period is unverified.",
+      "evidence_count": 2,
+      "description": "Exploratory only; not verified annual compensation or an offer recommendation."
+    },
+    "skills.coverage": {
+      "analyzed_postings": 21,
+      "total_postings": 21,
+      "coverage": 100.0,
+      "confidence": "Medium"
+    },
+    "skills.1": {
+      "skill": "C++",
+      "posting_count": 3,
+      "percentage": 14.29,
+      "posting_ids": [
+        "job_8",
+        "job_9",
+        "job_18"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 3
+    },
+    "skills.2": {
+      "skill": "Linux",
+      "posting_count": 3,
+      "percentage": 14.29,
+      "posting_ids": [
+        "job_2",
+        "job_8",
+        "job_9"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 3
+    },
+    "skills.3": {
+      "skill": "C",
+      "posting_count": 2,
+      "percentage": 9.52,
+      "posting_ids": [
+        "job_2",
+        "job_9"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.4": {
+      "skill": "Git",
+      "posting_count": 2,
+      "percentage": 9.52,
+      "posting_ids": [
+        "job_3",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.5": {
+      "skill": "Microservices",
+      "posting_count": 2,
+      "percentage": 9.52,
+      "posting_ids": [
+        "job_12",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.6": {
+      "skill": "React",
+      "posting_count": 2,
+      "percentage": 9.52,
+      "posting_ids": [
+        "job_3",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.7": {
+      "skill": "Spring Boot",
+      "posting_count": 2,
+      "percentage": 9.52,
+      "posting_ids": [
+        "job_12",
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 2
+    },
+    "skills.8": {
+      "skill": ".NET",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_20"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.9": {
+      "skill": "Agile development practices",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_18"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.10": {
+      "skill": "Algorithms",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_8"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.11": {
+      "skill": "Angular",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_19"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.12": {
+      "skill": "automated testing",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_18"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.13": {
+      "skill": "Automation",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_13"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.14": {
+      "skill": "AWS",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_21"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "skills.15": {
+      "skill": "AWS Cloud technologies",
+      "posting_count": 1,
+      "percentage": 4.76,
+      "posting_ids": [
+        "job_12"
+      ],
+      "confidence": "Low",
+      "confidence_reason": "Limited individual support, frequency or extraction confidence.",
+      "evidence_count": 1
+    },
+    "demand.recency": {
+      "valid_count": 21,
+      "unavailable_count": 0,
+      "within_7_days": 14,
+      "within_30_days": 21,
+      "median_age_days": 5.2,
+      "confidence": {
+        "level": "Medium",
+        "evidence_count": 21,
+        "reason": "A moderate sample of postings is available."
+      },
+      "posting_ids": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "job_4",
+        "job_5",
+        "job_6",
+        "job_7",
+        "job_8",
+        "job_9",
+        "job_10",
+        "job_11",
+        "job_12",
+        "job_13",
+        "job_14",
+        "job_15",
+        "job_16",
+        "job_17",
+        "job_18",
+        "job_19",
+        "job_20",
+        "job_21"
+      ]
+    },
+    "recommendation.title": {
+      "value": "Software Engineer",
+      "posting_ids": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "job_4",
+        "job_9",
+        "job_10"
+      ],
+      "evidence_count": 6,
+      "confidence": "Low",
+      "description": "Confirmed requested title; exact normalized title matches only."
+    }
+  },
+  "posting_references": [
+    {
+      "evidence_posting_id": "job_1",
+      "provider_job_id": null,
+      "title": "Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_2",
+      "provider_job_id": null,
+      "title": "Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_3",
+      "provider_job_id": null,
+      "title": "Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_4",
+      "provider_job_id": null,
+      "title": "Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_5",
+      "provider_job_id": null,
+      "title": "Staff Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_6",
+      "provider_job_id": null,
+      "title": "Staff Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_7",
+      "provider_job_id": null,
+      "title": "Staff Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_8",
+      "provider_job_id": null,
+      "title": "Principal Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_9",
+      "provider_job_id": null,
+      "title": "Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_10",
+      "provider_job_id": null,
+      "title": "Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_11",
+      "provider_job_id": null,
+      "title": "Senior Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_12",
+      "provider_job_id": null,
+      "title": "Senior Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_13",
+      "provider_job_id": null,
+      "title": "Senior Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_14",
+      "provider_job_id": null,
+      "title": "Senior Staff Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_15",
+      "provider_job_id": null,
+      "title": "Senior Staff Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_16",
+      "provider_job_id": null,
+      "title": "Senior Staff Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_17",
+      "provider_job_id": null,
+      "title": "Principal Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_18",
+      "provider_job_id": null,
+      "title": "Software Engineer III",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_19",
+      "provider_job_id": null,
+      "title": "Software Engineer Lead",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_20",
+      "provider_job_id": null,
+      "title": "Lead Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    },
+    {
+      "evidence_posting_id": "job_21",
+      "provider_job_id": null,
+      "title": "Sr Software Engineer",
+      "company": null,
+      "location": null,
+      "source_url": null,
+      "created_at": null
+    }
+  ],
+  "status": "insufficient_evidence",
+  "limitations": [
+    "Job advertisements represent advertised employer demand, not candidate supply.",
+    "The collected sample may not be representative of the entire market.",
+    "Provider matching counts are not verified counts of unique vacancies.",
+    "Cross-location duplicate vacancies may remain in the collected sample.",
+    "The evidence sample is below the target of 30 postings.",
+    "No eligible disclosed salaries were available. Salary estimates are not reported in the strict benchmark.",
+    "19 provider-predicted salary values were excluded from the primary salary benchmark.",
+    "Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.",
+    "A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers.",
+    "Skill frequencies are based on available job descriptions, which may be abbreviated by the provider or truncated during analysis.",
+    "Title relevance is a conservative heuristic using the confirmed role and model-proposed equivalent titles; uncertain titles are excluded. Location and work mode are not independently verified. Provider matching counts are unfiltered, not verified relevant vacancy counts.",
+    "Recommendations are suggested recruitment actions rather than measured market outcomes.",
+    "Candidate supply is not measured.",
+    "1 recommendations were excluded by grounding validation.",
+    "Applicant volumes and time-to-hire data are unavailable.",
+    "No comparative market baseline is available for classifying hiring difficulty.",
+    "Provider matching advertisements are not verified unique vacancies.",
+    "The hiring outlook is a directional planning classification, not a measured prediction of hiring difficulty.",
+    "The Favourable classification requires candidate supply evidence that is not available from the current data source.",
+    "The 30-day equivalent is a simple normalization of provider matching counts, not an observed monthly posting rate.",
+    "Outlook thresholds are uncalibrated engineering heuristics: minimum sample 30, elevated pressure sample 50, 30-day equivalent advertisements 1000, minimum employers 20, employer identification coverage 80.0%.",
+    "Limited disclosed salary evidence reduces compensation benchmarking reliability."
+  ],
+  "run_notes": [
+    "Model-bound search_jobs tool call validated for the 30-day search window.",
+    "Title relevance screening: 21 retained of 60 unique collected postings; 39 uncertain and 0 irrelevant excluded.",
+    "Search broadened to 60 days because the evidence sample was insufficient.",
+    "Model-bound search_jobs tool call validated for the 60-day search window.",
+    "Search broadened to 90 days because the evidence sample was insufficient.",
+    "Model-bound search_jobs tool call validated for the 90-day search window.",
+    "Available evidence is below the target sample size. Market conclusions must be interpreted cautiously.",
+    "Retained search relevance counts: {'collected': 60, 'relevant': 21, 'uncertain': 39, 'irrelevant': 0}.",
+    "1 AI-generated recommendations failed grounding validation.",
+    "Analyzed 21 collected postings; skill extraction coverage is reported separately.",
+    "Public research sample derived from the original live export. Individual provider identifiers, URLs, employer, location and timestamp fields in posting references are redacted; aggregate findings and internal evidence IDs are unchanged. Source: The Adzuna API (https://www.adzuna.com/). Original posting-level verification requires the private export."
+  ],
+  "errors": []
+}
