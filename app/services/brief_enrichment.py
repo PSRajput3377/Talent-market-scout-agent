@@ -7,7 +7,7 @@ from app.schemas.brief_enrichment import (
 from app.schemas.market_intelligence import EvidenceConfidence
 from app.schemas.search_result import SearchResult
 from app.schemas.combined_intelligence import CombinedIntelligence
-from app.services.confidence import demand_confidence
+from app.services.confidence import demand_confidence, resolve_skill_confidence
 
 
 
@@ -86,8 +86,7 @@ def build_enrichment(role: str, result: SearchResult,
             if skill.posting_count <= 0:
                 continue
             item = MarketInsight(finding=skill.skill,
-                confidence=EvidenceConfidence(level=skills.confidence, evidence_count=skill.posting_count,
-                    reason='Observed skill mentions; validate relevance before making mandatory.'),
+                confidence=resolve_skill_confidence(skill, skills),
                 evidence_ids=[f'skills.{i}'])
             jd_skills.append(item)
             insights.append(item)

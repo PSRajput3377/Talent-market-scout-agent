@@ -75,3 +75,26 @@ def salary_confidence(
         evidence_count=disclosed_count,
         reason=reason,
     )
+
+
+def individual_skill_confidence(posting_count: int, analyzed_postings: int,
+                                extraction_confidence: str) -> EvidenceConfidence:
+    if not 0 <= posting_count <= analyzed_postings:
+        raise ValueError("Invalid skill support count.")
+    frequency = posting_count / analyzed_postings * 100 if analyzed_postings else 0
+    if posting_count >= 15 and frequency >= 20 and extraction_confidence == "High":
+        level = "High"
+        reason = "At least 15 supporting postings, 20% frequency and High extraction confidence."
+    elif posting_count >= 5 and frequency >= 10 and extraction_confidence in {"High", "Medium"}:
+        level = "Medium"
+        reason = "At least 5 supporting postings, 10% frequency and at least Medium extraction confidence."
+    else:
+        level = "Low"
+        reason = "Limited individual support, frequency or extraction confidence."
+    return EvidenceConfidence(level=level, evidence_count=posting_count, reason=reason)
+
+
+def resolve_skill_confidence(skill, analysis) -> EvidenceConfidence:
+    # Recompute for legacy reports and avoid trusting an inflated stored rating.
+    count = min(skill.posting_count, len(set(skill.evidence_posting_ids)), analysis.analyzed_postings)
+    return individual_skill_confidence(count, analysis.analyzed_postings, analysis.confidence)

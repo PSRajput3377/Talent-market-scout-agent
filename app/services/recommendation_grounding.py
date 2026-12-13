@@ -286,6 +286,7 @@ def build_fallback_recommendations(
         if (
             evidence_id.startswith("skills.")
             and evidence.get("skill")
+            and evidence.get("posting_count", 0) > 0
         )
     ][:3]
 
@@ -295,8 +296,7 @@ def build_fallback_recommendations(
             category="Skills",
             priority="Medium",
             action=(
-                "Review the referenced skills "
-                "when designing screening criteria."
+                controlled_prose("Skills", skill_ids, registry)[0]
             ),
             rationale=(
                 "Observed skill mentions provide "
@@ -350,4 +350,7 @@ def controlled_prose(category: str, evidence_ids: list[str], registry: dict[str,
         raise ValueError("Unsupported recommendation category")
     if not evidence_ids or not set(evidence_ids).issubset(allowed):
         raise ValueError("Category-incompatible evidence")
+    if category == "Skills":
+        names = ", ".join(dict.fromkeys(" ".join(registry[key]["skill"].split()) for key in evidence_ids))
+        prose = (f"Review {names} when designing screening criteria.", prose[1])
     return prose

@@ -1,4 +1,5 @@
 from collections import Counter, defaultdict
+from app.services.confidence import individual_skill_confidence
 from typing import Callable
 
 from app.schemas.search_result import SearchResult
@@ -273,6 +274,9 @@ def analyze_skills(
             "Limited skill extraction evidence "
             "or incomplete coverage."
         )
+
+    top_skills = [skill.model_copy(update={"confidence": individual_skill_confidence(
+        skill.posting_count, analyzed_postings, confidence)}) for skill in top_skills]
 
     return SkillsAnalysis(
         total_postings=total_postings,

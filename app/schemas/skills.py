@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from app.schemas.market_intelligence import EvidenceConfidence
 
 
 class ExtractedSkill(BaseModel):
@@ -24,6 +25,7 @@ class SkillFrequency(BaseModel):
     posting_count: int = Field(ge=0)
     percentage: float = Field(ge=0, le=100)
     evidence_posting_ids: list[str]
+    confidence: EvidenceConfidence | None = None
 
 
 class SkillsAnalysis(BaseModel):

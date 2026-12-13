@@ -1,4 +1,5 @@
 from pathlib import Path
+from app.services.confidence import resolve_skill_confidence
 
 from app.schemas.talent_market_brief import (
     TalentMarketBrief,
@@ -219,8 +220,8 @@ def render_markdown(
             f"- Confidence: {skills.confidence}",
             f"- Confidence rationale: {escape_markdown(skills.confidence_reason)}",
             "",
-            "| Rank | Skill | Postings | Frequency | Evidence IDs |",
-            "|---:|---|---:|---:|---|",
+            "| Rank | Skill | Postings | Frequency | Confidence | Evidence IDs |",
+            "|---:|---|---:|---:|---|---|",
         ])
 
         for index, skill in enumerate(
@@ -237,13 +238,14 @@ def render_markdown(
                 f"| {escape_markdown(skill.skill)} "
                 f"| {skill.posting_count} "
                 f"| {skill.percentage:.2f}% "
+                f"| {resolve_skill_confidence(skill, skills).level} "
                 f"| {escape_markdown(evidence_ids)} |"
             )
 
         if not skills.top_skills:
 
             lines.append(
-                "| — | No verified skills | — | — | — |"
+                "| — | No verified skills | — | — | — | — |"
             )
 
         lines.extend([

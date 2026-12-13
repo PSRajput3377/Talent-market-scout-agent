@@ -1,3 +1,4 @@
+from app.services.confidence import resolve_skill_confidence
 from app.schemas.combined_intelligence import (
     CombinedIntelligence,
 )
@@ -125,12 +126,15 @@ def build_evidence_registry(
             start=1,
         ):
 
+            confidence = resolve_skill_confidence(skill, skills)
             evidence[f"skills.{index}"] = {
                 "skill": skill.skill,
                 "posting_count": skill.posting_count,
                 "percentage": skill.percentage,
                 "posting_ids": skill.evidence_posting_ids,
-                "confidence": skills.confidence,
+                "confidence": confidence.level,
+                "confidence_reason": confidence.reason,
+                "evidence_count": confidence.evidence_count,
             }
 
     return evidence
