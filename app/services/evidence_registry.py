@@ -59,9 +59,11 @@ def build_evidence_registry(
             "disclosed_count": salary.disclosed_count,
             "sample_size": salary.sample_size,
             "disclosure_rate": salary.disclosure_rate,
+            "comparable_count": salary.comparable_count,
+            "comparable_rate": salary.comparable_rate,
             "confidence": salary.confidence.level,
             "description": (
-                "Eligible disclosed salary evidence."
+                "Non-predicted disclosures and comparable salary coverage."
             ),
         },
 
@@ -80,7 +82,8 @@ def build_evidence_registry(
             "value": salary.median_salary,
             "currency": salary.currency,
             "period": salary.salary_period,
-            "evidence_count": salary.disclosed_count,
+            "evidence_count": salary.comparable_count if salary.comparable_count is not None else salary.disclosed_count,
+            "posting_ids": salary.salary_posting_ids,
             "confidence": salary.confidence.level,
         }
 
@@ -94,8 +97,18 @@ def build_evidence_registry(
             "percentile_75": salary.percentile_75,
             "currency": salary.currency,
             "period": salary.salary_period,
-            "evidence_count": salary.disclosed_count,
+            "evidence_count": salary.comparable_count if salary.comparable_count is not None else salary.disclosed_count,
+            "posting_ids": salary.salary_posting_ids,
             "confidence": salary.confidence.level,
+        }
+
+    if salary.provisional is not None:
+        provisional = salary.provisional
+        evidence["salary.provisional"] = {
+            **provisional.model_dump(mode="json"),
+            "confidence": "Low",
+            "evidence_count": provisional.count,
+            "description": "Exploratory only; not verified annual compensation or an offer recommendation.",
         }
 
     if skills is not None:

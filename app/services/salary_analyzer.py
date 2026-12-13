@@ -1,10 +1,13 @@
 from statistics import median, quantiles
+from math import isfinite
+
+ANNUAL_FACTORS = {"annual": 1, "monthly": 12, "weekly": 52, "daily": 260, "hourly": 2080}
 
 from app.schemas.job_posting import JobPosting
 from app.schemas.search_result import SearchResult
 
 from app.schemas.market_intelligence import (
-    SalaryAnalysis,
+    SalaryAnalysis, ProvisionalSalaryBenchmark, EvidenceConfidence,
 )
 
 from app.services.confidence import (
@@ -25,7 +28,7 @@ def representative_salary(
         if minimum > maximum:
             return None
 
-        return (minimum + maximum) / 2
+        return minimum / 2 + maximum / 2
 
     if minimum is not None:
         return minimum
@@ -48,7 +51,12 @@ def analyze_salary(
     missing_salary_count = 0
     unknown_prediction_count = 0
 
-    for job in result.jobs:
+    disclosed_count = 0
+    unknown_period_count = currency_mismatch_count = conversion_failure_count = 0
+    salary_posting_ids = []
+    provisional_values = []
+    provisional_ids = []
+    for index, job in enumerate(result.jobs, 1):
 
         salary = representative_salary(job)
 
@@ -64,9 +72,27 @@ def analyze_salary(
             unknown_prediction_count += 1
             continue
 
-        disclosed_salaries.append(salary)
+        disclosed_count += 1
+        if job.currency.strip().upper() != result.currency.strip().upper():
+            currency_mismatch_count += 1
+            continue
+        factor = ANNUAL_FACTORS.get((job.salary_period or "").strip().lower())
+        if factor is None:
+            unknown_period_count += 1
+            if (job.source == "adzuna" and job.salary_period is None
+                    and isfinite(salary) and salary > 0):
+                provisional_values.append(salary)
+                provisional_ids.append(f"job_{index}")
+            continue
+        annual = salary * factor
+        if not isfinite(annual) or annual <= 0:
+            conversion_failure_count += 1
+            continue
+        disclosed_salaries.append(annual)
+        salary_posting_ids.append(f"job_{index}")
 
-    disclosed_count = len(disclosed_salaries)
+    comparable_count = len(disclosed_salaries)
+    comparable_rate = comparable_count / sample_size * 100 if sample_size else 0
 
     disclosure_rate = (
         disclosed_count / sample_size * 100
@@ -98,7 +124,7 @@ def analyze_salary(
             2,
         )
 
-    if disclosed_count >= 2:
+    if comparable_count >= 2:
 
         quartiles = quantiles(
             disclosed_salaries,
@@ -121,10 +147,29 @@ def analyze_salary(
             2,
         )
 
+    provisional = None
+    if provisional_values:
+        q = quantiles(provisional_values, n=4, method="inclusive") if len(provisional_values) >= 2 else None
+        provisional = ProvisionalSalaryBenchmark(
+            currency=result.currency, count=len(provisional_values),
+            median_salary=round(median(provisional_values), 2),
+            percentile_25=round(q[0], 2) if q else None,
+            percentile_75=round(q[2], 2) if q else None,
+            posting_ids=provisional_ids,
+            confidence=EvidenceConfidence(level="Low", evidence_count=len(provisional_values),
+                reason="Salary period is unverified; annual assumption is exploratory only."))
+
     return SalaryAnalysis(
+        provisional=provisional,
         currency=result.currency,
         sample_size=sample_size,
         disclosed_count=disclosed_count,
+        comparable_count=comparable_count,
+        comparable_rate=round(comparable_rate, 2),
+        unknown_period_count=unknown_period_count,
+        currency_mismatch_count=currency_mismatch_count,
+        conversion_failure_count=conversion_failure_count,
+        salary_posting_ids=salary_posting_ids,
         predicted_count=predicted_count,
         unknown_prediction_count=(
             unknown_prediction_count
@@ -149,12 +194,13 @@ def analyze_salary(
             "Predicted salaries and salaries with "
             "unknown prediction status are excluded. "
             "Quartiles use inclusive interpolation. "
-            "Values use the provider's annualized "
-            "market currency convention."
+            "Only explicit supported periods and matching currencies are included in the strict benchmark. Missing Adzuna periods may appear separately in a provisional benchmark. "
+            "Annual factors: monthly 12, weekly 52, daily 260, hourly 2080; "
+            "full-time equivalents, not guaranteed earnings. Country currency may be inferred."
         ),
         confidence=salary_confidence(
-            disclosed_count,
-            disclosure_rate,
+            comparable_count,
+            comparable_rate,
             result.status,
         ),
     )

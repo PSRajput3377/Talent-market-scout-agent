@@ -1,4 +1,3 @@
-
 import json
 import re
 
@@ -135,7 +134,7 @@ def build_grounded_summary(
     )
 
     disclosed = salary.get(
-        "disclosed_count"
+        "comparable_count", salary.get("disclosed_count")
     )
 
     salary_sample = salary.get(
@@ -333,3 +332,4 @@ def build_fallback_recommendations(
         generation_method="deterministic_fallback",
         fallback_reason=reason,
     )
+

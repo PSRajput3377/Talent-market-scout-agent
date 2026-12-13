@@ -35,7 +35,20 @@ class DemandAnalysis(BaseModel):
     confidence: EvidenceConfidence
 
 
+class ProvisionalSalaryBenchmark(BaseModel):
+    currency: str
+    period: str = "annual_assumed_unverified"
+    count: int
+    median_salary: float
+    percentile_25: float | None = None
+    percentile_75: float | None = None
+    posting_ids: list[str]
+    confidence: EvidenceConfidence
+    assumption: str = "Adzuna amounts are treated as annual solely for exploratory research; period is unverified."
+
+
 class SalaryAnalysis(BaseModel):
+    provisional: ProvisionalSalaryBenchmark | None = None
     currency: str
     salary_period: str = "annual"
     sample_size: int
@@ -44,6 +57,12 @@ class SalaryAnalysis(BaseModel):
     unknown_prediction_count: int
     missing_salary_count: int
     disclosure_rate: float
+    comparable_count: int | None = None
+    comparable_rate: float | None = None
+    unknown_period_count: int = 0
+    currency_mismatch_count: int = 0
+    conversion_failure_count: int = 0
+    salary_posting_ids: list[str] = Field(default_factory=list)
 
     median_salary: float | None = None
     percentile_25: float | None = None

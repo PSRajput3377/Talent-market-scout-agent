@@ -101,6 +101,7 @@ def render_markdown(
         f"| Location | {escape_markdown(requirements.location)} |",
         f"| Seniority | {escape_markdown(requirements.seniority)} |",
         f"| Work mode | {escape_markdown(requirements.work_mode)} |",
+        f"| Requested currency | {escape_markdown(requirements.requested_currency)} |",
         f"| Clarification rounds | {requirements.clarification_count} |",
         "",
     ])
@@ -172,6 +173,11 @@ def render_markdown(
         f"| Interquartile range | {format_salary(salary.interquartile_range, salary.currency)} |",
         f"| Disclosed salaries | {salary.disclosed_count} of {salary.sample_size} |",
         f"| Disclosure rate | {salary.disclosure_rate:.2f}% |",
+        f"| Comparable salaries | {format_number(salary.comparable_count)} |",
+        f"| Comparable coverage (%) | {format_number(salary.comparable_rate)} |",
+        f"| Unknown period excluded from strict benchmark | {salary.unknown_period_count} |",
+        f"| Currency mismatch excluded | {salary.currency_mismatch_count} |",
+        f"| Conversion failure excluded | {salary.conversion_failure_count} |",
         f"| Predicted salaries excluded | {salary.predicted_count} |",
         f"| Unknown prediction status | {salary.unknown_prediction_count} |",
         f"| Missing salaries | {salary.missing_salary_count} |",
@@ -185,6 +191,18 @@ def render_markdown(
         "## 5. Skills Intelligence",
         "",
     ])
+
+    if salary.provisional is not None:
+        provisional = salary.provisional
+        position = lines.index("## 5. Skills Intelligence")
+        lines[position:position] = [
+            "### Provisional compensation benchmark (not verified annual pay)", "",
+            f"- Observations: {provisional.count}; confidence: Low",
+            f"- Median: {format_salary(provisional.median_salary, provisional.currency)}",
+            f"- Middle 50%: {format_salary(provisional.percentile_25, provisional.currency)} to {format_salary(provisional.percentile_75, provisional.currency)}",
+            f"- Assumption: {escape_markdown(provisional.assumption)}",
+            "- Evidence: `salary.provisional`; not an offer recommendation.", "",
+        ]
 
     if skills is None:
 
@@ -450,7 +468,7 @@ def render_enrichment(enrichment) -> list[str]:
         f"- Median age (days): {format_number(rec.median_age_days)}",
         "", "### Suggested hiring parameters", "",
         f"- Job title: {escape_markdown(hiring.suggested_title)} ({hiring.title_confidence.level} confidence; {hiring.title_confidence.evidence_count} exact title matches)",
-        f"- Salary benchmark: {format_salary(band.lower, band.currency)} to {format_salary(band.upper, band.currency)} ({band.period} assumption; {band.confidence.level} confidence; {band.confidence.evidence_count} postings)" if band.lower is not None else "- Salary benchmark: Not available",
+        f"- Salary benchmark: {format_salary(band.lower, band.currency)} to {format_salary(band.upper, band.currency)} ({band.period} equivalent; {band.confidence.level} confidence; {band.confidence.evidence_count} postings)" if band.lower is not None else "- Salary benchmark: Not available",
         f"- {escape_markdown(band.guidance)}",
         "- JD skills to consider:",
     ])

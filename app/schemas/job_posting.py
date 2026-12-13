@@ -28,6 +28,10 @@ class JobPosting(BaseModel):
 
     currency: str
 
+    salary_period: str | None = None
+    currency_source: str = "unspecified"
+    salary_period_source: str = "unspecified"
+
     contract_type: str | None = None
 
     contract_time: str | None = None

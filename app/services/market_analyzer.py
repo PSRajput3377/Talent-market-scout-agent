@@ -54,18 +54,18 @@ def analyze_market(
             "the target of 30 postings."
         )
 
-    if salary.disclosed_count == 0:
+    if salary.comparable_count == 0:
 
         limitations.append(
             "No eligible disclosed salaries were "
             "available. Salary estimates are "
-            "not reported."
+            "not reported in the strict benchmark."
         )
 
-    elif salary.disclosure_rate < 20:
+    elif salary.comparable_rate < 20:
 
         limitations.append(
-            "Salary disclosure coverage is low. "
+            "Comparable salary coverage is low. "
             "Salary estimates may be affected "
             "by disclosure bias."
         )
@@ -85,6 +85,9 @@ def analyze_market(
             "status were excluded."
         )
 
+    limitations.append("Salary periods missing from provider metadata are excluded from the strict benchmark; no period is inferred from amount. Currency may be inferred from market country. Mixed seniority and full-time-equivalent assumptions limit comparability.")
+    if salary.provisional is not None:
+        limitations.append("A separate Low-confidence provisional Adzuna benchmark assumes annual pay; verify the period and currency before using it for offers.")
     return MarketIntelligence(
         demand=demand,
         salary=salary,

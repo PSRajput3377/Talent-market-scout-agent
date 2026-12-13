@@ -29,6 +29,7 @@ def make_job(
         salary_min=salary_min,
         salary_max=salary_max,
         salary_is_predicted=predicted,
+        salary_period="annual",
     )
 
 

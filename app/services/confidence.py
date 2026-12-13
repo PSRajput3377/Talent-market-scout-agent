@@ -49,8 +49,8 @@ def salary_confidence(
     ):
         level = "High"
         reason = (
-            "At least 30 disclosed salaries "
-            "and 50% disclosure coverage."
+            "At least 30 comparable salaries "
+            "and 50% comparable coverage."
         )
 
     elif (
@@ -60,13 +60,13 @@ def salary_confidence(
         level = "Medium"
         reason = (
             "Moderate salary evidence with "
-            "at least 20% disclosure coverage."
+            "at least 20% comparable coverage."
         )
 
     else:
         level = "Low"
         reason = (
-            "Insufficient disclosed salary "
+            "Insufficient comparable salary "
             "evidence for reliable benchmarking."
         )
 

@@ -92,7 +92,10 @@ def normalize_job(
         salary_is_predicted=normalize_prediction_flag(
             raw_job.get("salary_is_predicted")
         ),
-        currency=COUNTRY_CURRENCIES[country],
+        currency=str(raw_job.get("currency") or COUNTRY_CURRENCIES[country]).strip().upper(),
+        salary_period=raw_job.get("salary_period") if isinstance(raw_job.get("salary_period"), str) else None,
+        currency_source="provider" if raw_job.get("currency") else "market_country_assumption",
+        salary_period_source="provider" if raw_job.get("salary_period") else "missing",
         contract_type=raw_job.get("contract_type"),
         contract_time=raw_job.get("contract_time"),
         created_at=raw_job.get("created"),
