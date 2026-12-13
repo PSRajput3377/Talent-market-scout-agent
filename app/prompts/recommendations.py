@@ -1,4 +1,3 @@
-
 RECOMMENDATION_PROMPT = """
 You are a senior talent market intelligence analyst.
 
@@ -99,6 +98,11 @@ RECOMMENDATION RULES:
 29. Leave fallback_reason as null.
 
 30. Return only the requested structured output.
+
+Select only category-compatible evidence: demand.* for Sourcing and Hiring Strategy,
+salary.* for Compensation, and actual named skill entries (not skills.coverage) for Skills.
+The application reconstructs action and rationale using controlled wording.
+Leave rejection_reasons empty. Do not claim hiring outcomes or market-wide concentration.
 
 The executive summary will be reconstructed
 by the application using verified statistics.

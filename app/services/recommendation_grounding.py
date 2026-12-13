@@ -133,9 +133,7 @@ def build_grounded_summary(
         "salary.disclosure", {}
     )
 
-    disclosed = salary.get(
-        "comparable_count", salary.get("disclosed_count")
-    )
+    disclosed = salary.get("disclosed_count")
 
     salary_sample = salary.get(
         "sample_size"
@@ -147,7 +145,7 @@ def build_grounded_summary(
     ):
 
         sentences.append(
-            f"Eligible disclosed salary evidence "
+            f"Non-predicted salary disclosure "
             f"was available for {disclosed:,} "
             f"of {salary_sample:,} postings."
         )
@@ -156,7 +154,7 @@ def build_grounded_summary(
 
         sentences.append(
             f"The research identified "
-            f"{disclosed:,} eligible salary disclosures."
+            f"{disclosed:,} non-predicted salary disclosures."
         )
 
     if salary.get("confidence") == "Low":
@@ -333,3 +331,23 @@ def build_fallback_recommendations(
         fallback_reason=reason,
     )
 
+
+def controlled_prose(category: str, evidence_ids: list[str], registry: dict[str, dict]):
+    """Only allow evidence compatible with the selected action category."""
+    if category in {"Sourcing", "Hiring Strategy"}:
+        allowed = {"demand.sample", "demand.matching_jobs", "demand.employers", "demand.concentration"}
+        prose = ("Monitor relevant job advertisements and validate sourcing channels.",
+                 "Advertisement evidence describes observed recruitment activity, not candidate supply or hiring outcomes.")
+    elif category == "Compensation":
+        allowed = {"salary.disclosure", "salary.median", "salary.quartiles", "salary.provisional", "salary.excluded_predictions"}
+        prose = ("Collect additional comparable salary benchmarks before setting an offer range.",
+                 "Salary observations require validation of coverage, pay period and role fit before use in offer decisions.")
+    elif category == "Skills":
+        allowed = {key for key, value in registry.items() if key.startswith("skills.") and value.get("skill") and value.get("posting_count", 0) > 0}
+        prose = ("Review the referenced skills when designing screening criteria.",
+                 "Observed skill mentions provide screening context but do not establish mandatory requirements.")
+    else:
+        raise ValueError("Unsupported recommendation category")
+    if not evidence_ids or not set(evidence_ids).issubset(allowed):
+        raise ValueError("Category-incompatible evidence")
+    return prose

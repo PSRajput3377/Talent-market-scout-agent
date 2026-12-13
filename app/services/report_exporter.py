@@ -288,6 +288,11 @@ def render_markdown(
 
     else:
 
+        lines.extend([f"Generation method: {analysis.generation_method}", f"Rejected recommendations: {analysis.rejected_count}", ""])
+        for reason in analysis.rejection_reasons:
+            lines.append(f"- Rejection: {escape_markdown(reason)}")
+        lines.append("")
+
         for index, recommendation in enumerate(
             analysis.recommendations,
             start=1,

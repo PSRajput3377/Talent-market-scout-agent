@@ -1,4 +1,3 @@
-
 import json
 
 from langchain_core.messages import (
@@ -25,12 +24,19 @@ from app.prompts.recommendations import (
 )
 
 from app.services.recommendation_grounding import (
+    controlled_prose,
     make_evidence_reference,
     contains_numerical_claim,
     cap_recommendation_confidence,
     build_grounded_summary,
     build_fallback_recommendations,
 )
+
+
+class GroundingError(ValueError):
+    def __init__(self, reasons):
+        super().__init__("No recommendations passed grounding validation.")
+        self.reasons = reasons
 
 
 def validate_recommendation_evidence(
@@ -41,6 +47,7 @@ def validate_recommendation_evidence(
     valid_recommendations = []
 
     rejected_count = 0
+    reasons = []
 
     for recommendation in analysis.recommendations:
 
@@ -55,6 +62,7 @@ def validate_recommendation_evidence(
         if not evidence_ids:
 
             rejected_count += 1
+            reasons.append("Missing evidence IDs")
 
             continue
 
@@ -64,6 +72,7 @@ def validate_recommendation_evidence(
         ):
 
             rejected_count += 1
+            reasons.append("Unknown evidence IDs")
 
             continue
 
@@ -78,7 +87,15 @@ def validate_recommendation_evidence(
         ):
 
             rejected_count += 1
+            reasons.append("Numerical expression in generated prose")
 
+            continue
+
+        try:
+            action, rationale = controlled_prose(recommendation.category, evidence_ids, registry)
+        except ValueError:
+            rejected_count += 1
+            reasons.append("Category-incompatible evidence")
             continue
 
         verified_references = [
@@ -101,6 +118,8 @@ def validate_recommendation_evidence(
             recommendation.model_copy(
                 update={
                     "evidence": verified_references,
+                    "action": action,
+                    "rationale": rationale,
                     "confidence": verified_confidence,
                 }
             )
@@ -112,11 +131,7 @@ def validate_recommendation_evidence(
 
     if not valid_recommendations:
 
-        raise ValueError(
-            "No recommendations contained "
-            "valid evidence references "
-            "and acceptable grounded prose."
-        )
+        raise GroundingError(reasons)
 
     caveats = [
         "Recommendations are suggested recruitment "
@@ -128,9 +143,7 @@ def validate_recommendation_evidence(
 
         caveats.append(
             f"{rejected_count} recommendations "
-            "were excluded because they referenced "
-            "unknown or missing evidence IDs "
-            "or contained numerical expressions."
+            "were excluded by grounding validation."
         )
 
     return RecommendationAnalysis(
@@ -140,6 +153,7 @@ def validate_recommendation_evidence(
         recommendations=valid_recommendations,
         caveats=caveats,
         rejected_count=rejected_count,
+        rejection_reasons=reasons,
         generation_method="ai",
         fallback_reason=None,
     )
@@ -210,6 +224,10 @@ def generate_recommendations(
             analysis=result,
             registry=registry,
         )
+
+    except GroundingError as exc:
+        fallback = build_fallback_recommendations(registry, reason="All AI recommendations failed grounding validation.")
+        return fallback.model_copy(update={"rejected_count": len(exc.reasons), "rejection_reasons": exc.reasons})
 
     except Exception as exc:
 

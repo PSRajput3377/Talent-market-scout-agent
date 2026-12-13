@@ -1,4 +1,3 @@
-
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -65,6 +64,8 @@ class RecommendationAnalysis(BaseModel):
         default=0,
         ge=0,
     )
+
+    rejection_reasons: list[str] = Field(default_factory=list)
 
     generation_method: Literal[
         "ai",

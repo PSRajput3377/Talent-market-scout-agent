@@ -55,7 +55,7 @@ def build_enrichment(role: str, result: SearchResult,
         evidence_ids=['demand.employers']),
         MarketInsight(finding=f'{recency.within_7_days} of {recency.valid_count} dated postings were created within seven days of retrieval.' if recency.valid_count else 'Posting recency is unavailable.',
         confidence=recency.confidence, evidence_ids=['demand.recency']),
-        MarketInsight(finding=f'{comparable} of {salary.sample_size} postings provide eligible disclosed salaries.',
+        MarketInsight(finding=f'{comparable} of {salary.sample_size} postings provide comparable salaries; {salary.disclosed_count} disclosed non-predicted salaries.',
         confidence=salary.confidence, evidence_ids=['salary.disclosure'])]
     if salary.median_salary is not None:
         insights.append(MarketInsight(finding=f'Observed median salary: {salary.currency} {salary.median_salary:,.2f} ({salary.salary_period} equivalent).',
@@ -93,7 +93,7 @@ def build_enrichment(role: str, result: SearchResult,
             insights.append(item)
     matching = f"The provider reported {demand.total_matching_jobs:,} matching advertisements, and the research" if demand.total_matching_jobs is not None else "The research"
     summary = (f"{matching} collected {demand.sample_size:,} unique job postings across {demand.unique_employers:,} identified employers. "
-               f"Eligible disclosed salary evidence was available for {comparable:,} of {salary.sample_size:,} postings, with {salary.confidence.level.lower()} confidence in compensation benchmarking. "
+               f"Non-predicted salaries were disclosed for {salary.disclosed_count:,} of {salary.sample_size:,} postings; {comparable:,} were comparable, with {salary.confidence.level.lower()} confidence in compensation benchmarking. "
                "Job advertisements indicate advertised employer demand, not candidate supply or measured hiring difficulty.")
     if salary.provisional is not None:
         summary = summary.replace("Job advertisements indicate", "A separate provisional salary benchmark assumes an unverified annual period; job advertisements indicate")
