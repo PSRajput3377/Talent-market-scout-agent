@@ -80,7 +80,7 @@ The graph is a `StateGraph` with typed `AgentState`, conditional routing and an 
 | Layer | Responsibility |
 |---|---|
 | `app/graph/` | State, nodes, conditional routing and checkpointing |
-| `app/prompts/` | Request parsing, search planning, skill extraction and recommendation instructions |
+| `app/prompts/` | Request parsing, search planning, semantic relevance, skill extraction and recommendation instructions |
 | `app/tools/job_search.py` | Model-bound LangChain jobs tool |
 | `app/services/` | API client, relevance, analytics, evidence grounding and exports |
 | `app/schemas/` | Pydantic contracts for inputs, evidence and reports |
@@ -90,7 +90,7 @@ The graph is a `StateGraph` with typed `AgentState`, conditional routing and an 
 
 ## Research and analysis
 
-Gemini parses requests and proposes search plans and equivalent titles. The jobs tool is bound to the model; its proposed arguments are checked against the approved plan before execution. Invalid tool calls use a disclosed deterministic fallback. Adzuna results are normalized, deduplicated and conservatively screened by title. The default search retrieves up to 60 postings per attempt (three pages of 20), targeting 30 relevant postings. The date window can expand from 30 to 60 to 90 days. The best individual result is retained; attempts are not merged.
+Gemini parses requests and proposes search plans and equivalent titles. The jobs tool is bound to the model; its proposed arguments are checked against the approved plan before execution. Invalid tool calls use a disclosed deterministic fallback. Adzuna results are normalized, deduplicated and screened using deterministic title normalization followed by bounded Gemini semantic review of ambiguous candidates. Semantic promotions require occupational and core-requirement compatibility, exact source evidence and no reported location or employment conflict. Existing deterministic matches are preserved. Each attempt reviews at most 30 candidates in three batches of ten; failed or unsupported decisions do not promote postings. Decision provenance is retained in search audit metadata. The default search retrieves up to 60 postings per attempt (three pages of 20), targeting 30 relevant postings. The date window can expand from 30 to 60 to 90 days. The best individual result is retained; attempts are not merged.
 
 Demand and compensation statistics are computed deterministically for numerical reproducibility. Gemini extracts explicit skills from available descriptions in batches of ten; exact supporting phrases and posting IDs are validated, aliases normalized, and each skill counted at most once per posting. The analyzer supports more than 200 supplied postings (tested with 251); the default live search does not retrieve that many. Failed batches are recorded without discarding successful batches.
 
@@ -112,9 +112,9 @@ python -m compileall -q app tests streamlit_app.py
 python -m pip check
 ```
 
-On 14 December 2026, all 229 tests passed on the development machine (216 backend and 13 frontend tests). Frontend AppTest coverage includes theme state, session isolation, same-thread resume, chart serialization, failure handling and download controls. Manual browser checks covered both themes, all six tabs, nonempty charts, empty evidence states and both downloads. AppTest mocks graph execution; it does not verify browser pixels or downloaded bytes. Tests cover normalization, relevance, salary periods, grounding, 251-posting batching, API retries/timeouts, partial evidence, compiled graph execution, same-thread clarification, bounded loops and thread isolation. Integration tests mock external responses; no API credentials are required for those tests.
+On 14 December 2026, all 270 tests passed on the development machine (257 backend and 13 frontend tests). Frontend AppTest coverage includes theme state, session isolation, same-thread resume, chart serialization, failure handling and download controls. Manual browser checks covered both themes, all six tabs, nonempty charts, empty evidence states and both downloads. AppTest mocks graph execution; it does not verify browser pixels or downloaded bytes. Tests cover normalization, relevance, salary periods, grounding, 251-posting batching, API retries/timeouts, partial evidence, compiled graph execution, same-thread clarification, bounded loops and thread isolation. Integration tests mock external responses; no API credentials are required for those tests.
 
-Two live acceptance runs on 13 December 2026 completed with `brief_ready`:
+Two live acceptance runs with the earlier title-filtering implementation on 13 December 2026 completed with `brief_ready`:
 
 | Request | Clarifications | Relevant postings | Employers | Broadening | Report status |
 |---|---:|---:|---:|---:|---|
@@ -122,6 +122,18 @@ Two live acceptance runs on 13 December 2026 completed with `brief_ready`:
 | Engineer, Texas → Software Engineer | 1 | 21 | 11 | 2 | insufficient_evidence |
 
 Both used model-bound search calls and exported JSON and Markdown. Both had 100% extraction coverage of available sampled descriptions but no strictly comparable salaries. The Texas run retained its 30-day result after broader windows produced no larger relevant sample; one recommendation was rejected by grounding validation.
+
+### Hybrid relevance benchmark
+
+On 14 December 2026, the final classifier was evaluated with live Gemini responses on the same 120 previously retrieved advertisements, without additional Adzuna requests.
+
+| Request | Original title filter | Final hybrid filter |
+|---|---:|---:|
+| Python Developer, Hyderabad | 3/60 | 11/60 |
+| Java Developer, Mumbai | 9/60 | 31/60 |
+| Combined | 12/120 | 42/120 |
+
+Six semantic batches completed without batch failures; five unsupported relevance decisions were rejected. Twenty-six eligible candidates were not reviewed because of the batch budget. Retention increased 3.5 times on this fixed sample; this is not a measured accuracy or precision improvement. The benchmark is a classifier replay, not a new end-to-end research run.
 
 ## Sample reports and architecture rationale
 
@@ -134,12 +146,12 @@ Public samples redact selected posting-level identifiers and metadata; original 
 ## Limitations and next steps
 
 - Advertisements measure employer activity, not candidate supply, applicant volume or time-to-hire. Provider counts are not verified unique or relevant vacancies.
-- Samples are non-random; title screening can exclude valid roles or retain imperfect matches. Location, seniority and work mode are not independently verified. Equivalent titles are used for screening, not separate API queries.
+- Samples are non-random; hybrid screening can exclude valid roles or retain imperfect matches. Deterministic matches bypass semantic review; unknown location or employment compatibility is allowed. Near-duplicate advertisements may remain. Location, seniority and work mode are not independently verified. Equivalent titles are used for screening, not separate API queries.
 - Date-only broadening can return the same sample. Deeper pagination, alternative queries and deduplicated merging are future improvements.
 - Provider descriptions may be abbreviated; skill extraction and normalization are imperfect. Mixed seniority and inferred currency limit salary comparability.
 - The web app runs research synchronously; its CSS-based theme toggle may not restyle every native widget. Browser session loss can discard the active report.
 - In-memory checkpoints are not durable. Production deployment would need persistent state, observability, calibrated confidence and approved data access.
-- Dependency versions are pinned from the tested environment; a fresh installation with the expanded frontend dependencies should be verified separately.
+- Dependency versions are pinned from the tested environment; the expanded frontend dependencies were verified in a fresh environment before the relevance changes; the final 270-test suite passed in the development environment.
 
 ## Data source and responsible use
 
