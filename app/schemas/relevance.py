@@ -6,6 +6,11 @@ class RelevanceDecision(BaseModel):
     posting_id: str
     classification: Literal['relevant', 'uncertain', 'irrelevant']
     evidence: str = Field(default='', max_length=500)
+    occupation_match: Literal['yes', 'no', 'unknown'] = 'unknown'
+    core_requirements_match: Literal['yes', 'no', 'unknown'] = 'unknown'
+    location_match: Literal['yes', 'no', 'unknown'] = 'unknown'
+    employment_match: Literal['yes', 'no', 'unknown'] = 'unknown'
+    core_evidence: str = Field(default='', max_length=500)
     reason: str = Field(min_length=1, max_length=500)
 
 

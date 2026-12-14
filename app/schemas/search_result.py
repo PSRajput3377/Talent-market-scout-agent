@@ -36,6 +36,8 @@ class SearchResult(BaseModel):
 
     relevance: dict[str, int] | None = None
 
+    semantic_relevance: dict | None = None
+
     jobs: list[JobPosting] = Field(
         default_factory=list
     )

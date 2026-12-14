@@ -8,7 +8,7 @@ def job(title='Backend Engineer', description='Build Python APIs'):
 
 
 def decision(pid='job_0', evidence='Build Python APIs', classification='relevant'):
-    return dict(posting_id=pid, evidence=evidence, classification=classification, reason='Role assessment')
+    return dict(posting_id=pid, evidence=evidence, classification=classification, reason='Role assessment', occupation_match='yes', core_requirements_match='yes', core_evidence=evidence)
 
 
 def run(jobs, decisions, **kwargs):
@@ -76,3 +76,17 @@ def test_invalid_budget():
 def test_malformed():
     audit = evaluate_candidates([job()], 'Python Developer', classifier=lambda *a: {'decisions': 'bad'})
     assert audit.batches_failed == 1
+
+
+@pytest.mark.parametrize('field,value', [('occupation_match','no'), ('occupation_match','unknown'), ('core_requirements_match','no'), ('core_requirements_match','unknown'), ('location_match','no'), ('employment_match','no'), ('core_evidence','invented'), ('core_evidence','')])
+def test_quality_gate(field, value):
+    d = decision()
+    d[field] = value
+    assert not run([job()], [d]).decisions
+
+def test_location_context():
+    def model(role, seniority, postings):
+        assert postings[0]['target_location'] == 'Mumbai'
+        assert postings[0]['location'] == 'Pune'
+        return {'decisions': []}
+    evaluate_candidates([job().model_copy(update={'location':'Pune'})], 'Developer', target_location='Mumbai', classifier=model)

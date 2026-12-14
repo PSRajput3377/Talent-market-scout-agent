@@ -30,13 +30,15 @@ def evaluate_candidates(
     jobs: list[JobPosting], role: str, seniority: str | None = None,
     *, batch_size: int = BATCH_SIZE, max_batches: int = MAX_BATCHES,
     classifier: Callable = classify_batch,
+    target_location: str | None = None,
 ) -> RelevanceAudit:
     """Evaluate preselected candidates in input order; never mutate postings."""
     if not 1 <= batch_size <= BATCH_SIZE or not 0 <= max_batches <= MAX_BATCHES:
         raise ValueError('Invalid semantic classification budget')
     audit = RelevanceAudit()
     payload = [{'posting_id': f'job_{i}', 'title': job.title,
-                'description': job.description[:DESCRIPTION_LIMIT]}
+                'description': job.description[:DESCRIPTION_LIMIT],
+                'location': job.location, 'target_location': target_location}
                for i, job in enumerate(jobs)]
     limit = batch_size * max_batches
     audit.candidates_skipped = max(0, len(payload) - limit)
@@ -68,7 +70,14 @@ def evaluate_candidates(
                 evidence = decision.evidence.strip()
                 title = [aliases.get(w, w) for w in tokens(posting['title'])]
                 internship = {'intern', 'internship', 'trainee'}
-                if (not evidence or not any(evidence.casefold() in posting[k].casefold()
+                core_evidence = decision.core_evidence.strip()
+                if (decision.occupation_match != 'yes'
+                    or decision.core_requirements_match != 'yes'
+                    or decision.location_match == 'no'
+                    or decision.employment_match == 'no'
+                    or not core_evidence
+                    or not any(core_evidence.casefold() in posting[k].casefold() for k in ('title', 'description'))
+                    or not evidence or not any(evidence.casefold() in posting[k].casefold()
                                             for k in ('title', 'description'))
                     or (requested and not contains_phrase(title, requested))
                     or (internship & set(title) and not internship & set(tokens(role) + requested))):
