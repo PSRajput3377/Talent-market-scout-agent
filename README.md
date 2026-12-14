@@ -1,6 +1,6 @@
 # Talent Market Scout Agent
 
-An evidence-aware hiring research assistant built with Python, LangGraph, LangChain, Gemini and the Adzuna Jobs API. It converts a hiring request into a structured Talent Market Brief (JSON and Markdown), asks for clarification when needed, and explicitly communicates evidence limitations.
+An evidence-aware hiring research assistant built with Python, LangGraph, LangChain, Gemini, the Adzuna Jobs API and Streamlit. It converts a hiring request into a structured Talent Market Brief (JSON and Markdown), asks for clarification when needed, and explicitly communicates evidence limitations.
 
 ## Quick start
 
@@ -26,6 +26,16 @@ ADZUNA_COUNTRY=in
 ```
 
 Obtain credentials from [Google AI Studio](https://aistudio.google.com/apikey) and [Adzuna Developer](https://developer.adzuna.com/). Model access, quotas and API permissions depend on the account. Never commit `.env`. Set the model explicitly: an empty `GEMINI_MODEL` variable does not trigger the application's missing-variable default. The country setting is a default; search planning resolves the requested market.
+
+### Web dashboard (recommended)
+
+```bash
+python -m streamlit run streamlit_app.py --server.address localhost
+```
+
+Open http://localhost:8501. Enter a hiring request, answer any clarification questions and resume the same research thread. The dashboard defaults to dark mode and offers a light-mode toggle, six report tabs, interactive charts and JSON/Markdown downloads. Theme changes preserve the current report. Start a new research session to discard the current graph and thread. The web interface keeps reports in session state for download.
+
+### Command-line interface
 
 ```bash
 python -m app.main
@@ -74,7 +84,9 @@ The graph is a `StateGraph` with typed `AgentState`, conditional routing and an 
 | `app/tools/job_search.py` | Model-bound LangChain jobs tool |
 | `app/services/` | API client, relevance, analytics, evidence grounding and exports |
 | `app/schemas/` | Pydantic contracts for inputs, evidence and reports |
-| `tests/` | Unit, reliability and compiled-graph integration tests |
+| `streamlit_app.py` | Web dashboard, session state, clarification and downloads |
+| `.streamlit/config.toml` | Default dark theme and server settings |
+| `tests/` | Unit, reliability, compiled-graph and frontend integration tests |
 
 ## Research and analysis
 
@@ -96,11 +108,11 @@ The outlook is directional, not a prediction of hiring difficulty. Competitive i
 
 ```bash
 python -m pytest -q
-python -m compileall -q app tests
+python -m compileall -q app tests streamlit_app.py
 python -m pip check
 ```
 
-At checkpoint `8469745`, 216 tests passed on the development machine. Tests cover normalization, relevance, salary periods, grounding, 251-posting batching, API retries/timeouts, partial evidence, compiled graph execution, same-thread clarification, bounded loops and thread isolation. Integration tests mock external responses; no API credentials are required for those tests.
+On 14 December 2026, all 229 tests passed on the development machine (216 backend and 13 frontend tests). Frontend AppTest coverage includes theme state, session isolation, same-thread resume, chart serialization, failure handling and download controls. Manual browser checks covered both themes, all six tabs, nonempty charts, empty evidence states and both downloads. AppTest mocks graph execution; it does not verify browser pixels or downloaded bytes. Tests cover normalization, relevance, salary periods, grounding, 251-posting batching, API retries/timeouts, partial evidence, compiled graph execution, same-thread clarification, bounded loops and thread isolation. Integration tests mock external responses; no API credentials are required for those tests.
 
 Two live acceptance runs on 13 December 2026 completed with `brief_ready`:
 
@@ -111,14 +123,23 @@ Two live acceptance runs on 13 December 2026 completed with `brief_ready`:
 
 Both used model-bound search calls and exported JSON and Markdown. Both had 100% extraction coverage of available sampled descriptions but no strictly comparable salaries. The Texas run retained its 30-day result after broader windows produced no larger relevant sample; one recommendation was rejected by grounding validation.
 
+## Sample reports and architecture rationale
+
+- [Clear request sample](samples/clear_request/report.md) ([JSON](samples/clear_request/report.json))
+- [Ambiguous request sample](samples/ambiguous_request/report.md) ([JSON](samples/ambiguous_request/report.json))
+- [Architecture and engineering decisions](ARCHITECTURE.md)
+
+Public samples redact selected posting-level identifiers and metadata; original posting-level verification requires the private exports.
+
 ## Limitations and next steps
 
 - Advertisements measure employer activity, not candidate supply, applicant volume or time-to-hire. Provider counts are not verified unique or relevant vacancies.
 - Samples are non-random; title screening can exclude valid roles or retain imperfect matches. Location, seniority and work mode are not independently verified. Equivalent titles are used for screening, not separate API queries.
 - Date-only broadening can return the same sample. Deeper pagination, alternative queries and deduplicated merging are future improvements.
 - Provider descriptions may be abbreviated; skill extraction and normalization are imperfect. Mixed seniority and inferred currency limit salary comparability.
+- The web app runs research synchronously; its CSS-based theme toggle may not restyle every native widget. Browser session loss can discard the active report.
 - In-memory checkpoints are not durable. Production deployment would need persistent state, observability, calibrated confidence and approved data access.
-- Dependency versions are pinned from the tested environment; a fresh installation should be verified separately.
+- Dependency versions are pinned from the tested environment; a fresh installation with the expanded frontend dependencies should be verified separately.
 
 ## Data source and responsible use
 
