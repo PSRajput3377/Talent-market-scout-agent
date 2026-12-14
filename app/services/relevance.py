@@ -1,10 +1,12 @@
 import re
+from collections import Counter
+import unicodedata
 
 from app.schemas.search_result import SearchResult
 
 
 def tokens(text: str) -> list[str]:
-    return re.findall(r"[\w+#]+", text.casefold())
+    return re.findall(r"[^\W_]+(?:[+#]+)?", unicodedata.normalize("NFKC", text).casefold())
 
 
 def contains_phrase(text: list[str], phrase: list[str]) -> bool:
@@ -19,15 +21,34 @@ def classify_title(title: str, role: str, variants: list[str],
     words = tokens(title)
     role_words = tokens(role)
     phrases = [role_words, *(tokens(v) for v in variants)]
-    # Explicit seniority is conservative: unknown levels are uncertain.
-    if seniority and not contains_phrase(words, tokens(seniority)):
+    # Preserve explicit seniority and do not equate internships with regular roles.
+    aliases = {"sr": "senior", "jr": "junior"}
+    normalized = [aliases.get(w, w) for w in words]
+    requested = [aliases.get(w, w) for w in tokens(seniority or "")]
+    if requested and not contains_phrase(normalized, requested):
+        return "uncertain"
+    if {"intern", "internship", "trainee"} & set(words) and not (
+        {"intern", "internship", "trainee"} & set(role_words + requested)
+    ):
         return "uncertain"
     modifiers = {"senior", "junior", "sr", "jr", "lead", "principal",
                  "staff", "associate", "entry", "level", "i", "ii", "iii",
-                 "iv", "intern", "internship", "remote", "hybrid"}
-    core = [w for w in words if w not in modifiers]
+                 "iv", "remote", "hybrid", "onsite"}
+
+    def core(items: list[str]) -> list[str]:
+        return [w for w in items if w not in modifiers
+                and not re.fullmatch(r"id[0-9]+", w)]
+
     for phrase in phrases:
-        if phrase and (words == phrase or core == phrase):
+        if not phrase:
+            continue
+        if words == phrase or core(words) == phrase:
+            return "relevant"
+        # Reordering equivalent tokens is safe only when all tokens match.
+        # Never accept a generic model variant that drops requested role tokens
+        # solely on the strength of this new normalization rule.
+        if (set(core(role_words)) <= set(core(phrase))
+                and core(phrase) and Counter(core(words)) == Counter(core(phrase))):
             return "relevant"
     if any(contains_phrase(words, phrase) for phrase in phrases):
         return "uncertain"
